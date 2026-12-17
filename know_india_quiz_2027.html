@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Know India Quiz 2027 — National Online GK Competition</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF9',
+            cream: '#FAF6EE',
+            indigoDeep: '#1E1B4B',
+            saffron: '#F97316',
+            indiaGreen: '#15803D',
+            antiqueGold: '#D97706',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-ivory: #FFFDF9;
+      --bg-cream: #FAF6EE;
+      --indigo-deep: #1E1B4B;
+      --saffron: #F97316;
+      --india-green: #15803D;
+      --antique-gold: #D97706;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--indigo-deep);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-image: radial-gradient(rgba(217, 119, 6, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .tricolor-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, #F97316 0%, #F97316 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #15803D 66.66%, #15803D 100%);
+      border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+    }
+
+    .gold-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      box-shadow: 0 10px 30px -12px rgba(30, 27, 75, 0.08), 0 2px 6px -1px rgba(217, 119, 6, 0.05);
+    }
+
+    .cream-card {
+      background: #FAF6EE;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(217, 119, 6, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(249, 115, 22, 0.7);
+    }
+
+    /* Print styling: Isolate the Participant Entry Pass */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-pass-area, #printable-pass-area * {
+        visibility: visible !important;
+      }
+      #printable-pass-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 720px !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border: 2px solid #D97706 !important;
+        background: #FFFDF9 !important;
+        padding: 24px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    @keyframes subtleSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mandala-spin {
+      animation: subtleSpin 90s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-saffron/20 selection:text-indigoDeep">
+
+  <!-- Top Tricolor Ribbon -->
+  <div class="tricolor-ribbon w-full sticky top-0 z-40"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Header Navigation (Hidden during Focus Quiz Mode) -->
+  <header id="main-header" class="sticky top-[5px] z-30 bg-ivory/95 backdrop-blur-md border-b border-antiqueGold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Emblem & Title -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-xl bg-ivory border border-antiqueGold/25 p-0.5 shadow-sm overflow-hidden flex items-center justify-center">
+            <img src="c:\Users\shiva\OneDrive\india qiz logo.png" alt="Know India Quiz 2027 Logo" class="w-full h-full object-contain mix-blend-multiply" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <!-- Fallback Inline SVG Crest Emblem -->
+            <svg viewBox="0 0 100 100" class="hidden w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F97316"/>
+                  <stop offset="50%" stop-color="#FFFDF9"/>
+                  <stop offset="100%" stop-color="#15803D"/>
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="#1E1B4B" stroke="#D97706" stroke-width="3"/>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="url(#crestGrad)" stroke-width="2.5" stroke-dasharray="4 2"/>
+              <path d="M50 20 C56 32, 62 40, 50 52 C38 40, 44 32, 50 20 Z" fill="#F97316"/>
+              <path d="M50 52 C62 42, 74 44, 72 56 C62 60, 54 58, 50 52 Z" fill="#D97706"/>
+              <path d="M50 52 C38 42, 26 44, 28 56 C38 60, 46 58, 50 52 Z" fill="#D97706"/>
+              <path d="M50 52 C58 58, 66 66, 58 76 C52 72, 50 64, 50 52 Z" fill="#15803D"/>
+              <path d="M50 52 C42 58, 34 66, 42 76 C48 72, 50 64, 50 52 Z" fill="#15803D"/>
+              <circle cx="50" cy="50" r="6" fill="#FFFDF9" stroke="#1E1B4B" stroke-width="1.5"/>
+              <text x="50" y="88" text-anchor="middle" fill="#FAF6EE" font-size="9" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">2027</text>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-serif font-bold text-lg sm:text-xl leading-tight text-indigoDeep tracking-tight">
+              Know India Quiz <span class="text-saffron">2027</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-indigoDeep/70 font-medium">
+              Hosted by Abhinav Mishra &bull; National Open Edition
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-indigoDeep/85">
+          <a href="#about" class="hover:text-saffron transition-colors">About</a>
+          <a href="#stages" class="hover:text-saffron transition-colors">Stages &amp; Timeline</a>
+          <a href="#rules" class="hover:text-saffron transition-colors">Rules</a>
+          <a href="#faq" class="hover:text-saffron transition-colors">FAQ</a>
+          <a id="nav-cta-btn" href="#portal-section" class="px-4 py-2 rounded-full bg-indigoDeep text-ivory font-semibold hover:bg-saffron transition-all shadow-sm flex items-center gap-1.5">
+            <span>Register Now</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-indigoDeep hover:bg-cream border border-antiqueGold/20" aria-label="Toggle menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-antiqueGold/15 flex flex-col gap-2 text-sm font-medium">
+        <a href="#about" class="px-3 py-2 rounded-lg hover:bg-cream">About</a>
+        <a href="#stages" class="px-3 py-2 rounded-lg hover:bg-cream">Stages &amp; Timeline</a>
+        <a href="#rules" class="px-3 py-2 rounded-lg hover:bg-cream">Rules</a>
+        <a href="#faq" class="px-3 py-2 rounded-lg hover:bg-cream">FAQ</a>
+        <a id="mobile-nav-cta" href="#portal-section" class="px-3 py-2.5 rounded-lg bg-indigoDeep text-ivory text-center font-semibold">Register Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Public Content Wrapper -->
+  <main id="public-main" class="flex-1">
+    <!-- Hero Banner -->
+    <section id="top" class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20">
+      <!-- Decorative Geometric Mandala Background Accent -->
+      <div class="pointer-events-none select-none absolute -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 opacity-[0.07]">
+        <svg viewBox="0 0 200 200" class="w-full h-full mandala-spin" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#1E1B4B" stroke-width="1.2">
+            <circle cx="100" cy="100" r="90"/>
+            <circle cx="100" cy="100" r="70"/>
+            <circle cx="100" cy="100" r="50"/>
+            <path d="M100 10 L118 82 L190 100 L118 118 L100 190 L82 118 L10 100 L82 82 Z"/>
+            <path d="M36 36 L100 68 L164 36 L132 100 L164 164 L100 132 L36 164 L68 100 Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Phase Status Badge -->
+            <div id="hero-phase-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-antiqueGold/40 text-xs font-semibold text-indigoDeep shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-indiaGreen animate-pulse"></span>
+              <span>Registrations Open &bull; Preliminary Round on Jan 3, 2027</span>
+            </div>
+
+            <h2 class="font-serif font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.12] text-indigoDeep tracking-tight">
+              Explore. Learn. <span class="text-saffron italic">Celebrate</span> India’s Timeless Knowledge.
+            </h2>
+
+            <p class="text-base sm:text-lg text-indigoDeep/80 max-w-2xl leading-relaxed">
+              Welcome to <strong class="text-indigoDeep font-semibold">Know India Quiz 2027</strong> — an open national-level online general knowledge competition hosted by <strong class="text-indigoDeep font-semibold">Abhinav Mishra</strong>. Test your mastery across Indian History, Polity, Geography, Science &amp; Space, Economy, and Culture.
+            </p>
+
+            <!-- Hero Actions -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a id="hero-primary-btn" href="#portal-section" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-saffron text-white font-semibold shadow-lg shadow-saffron/25 hover:bg-orange-600 transition-all">
+                <i data-lucide="user-plus" class="w-5 h-5"></i>
+                <span>Register for Free</span>
+              </a>
+              <a href="#stages" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-antiqueGold/40 text-indigoDeep font-semibold hover:bg-cream transition-all">
+                <i data-lucide="calendar-clock" class="w-5 h-5 text-antiqueGold"></i>
+                <span>View Competition Schedule</span>
+              </a>
+            </div>
+
+            <!-- Live Countdown Widget -->
+            <div class="pt-4">
+              <p id="countdown-label" class="text-xs font-bold uppercase tracking-wider text-antiqueGold mb-2">
+                Countdown to Preliminary Round (Jan 3, 2027 &bull; 00:00 IST)
+              </p>
+              <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md">
+                <div class="cream-card rounded-xl p-2.5 sm:p-3 text-center">
+                  <div id="cd-days" class="font-serif font-bold text-2xl sm:text-3xl text-indigoDeep">--</div>
+                  <div class="text-[11px] font-medium text-indigoDeep/65">Days</div>
+                </div>
+                <div class="cream-card rounded-xl p-2.5 sm:p-3 text-center">
+                  <div id="cd-hours" class="font-serif font-bold text-2xl sm:text-3xl text-indigoDeep">--</div>
+                  <div class="text-[11px] font-medium text-indigoDeep/65">Hours</div>
+                </div>
+                <div class="cream-card rounded-xl p-2.5 sm:p-3 text-center">
+                  <div id="cd-mins" class="font-serif font-bold text-2xl sm:text-3xl text-indigoDeep">--</div>
+                  <div class="text-[11px] font-medium text-indigoDeep/65">Mins</div>
+                </div>
+                <div class="cream-card rounded-xl p-2.5 sm:p-3 text-center">
+                  <div id="cd-secs" class="font-serif font-bold text-2xl sm:text-3xl text-saffron">--</div>
+                  <div class="text-[11px] font-medium text-indigoDeep/65">Secs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Decorative Card -->
+          <div class="lg:col-span-5">
+            <div class="gold-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-saffron via-amber-400 to-indiaGreen"></div>
+              <div class="flex flex-col items-center text-center space-y-4">
+                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl bg-ivory border border-antiqueGold/25 p-2 shadow-inner flex items-center justify-center">
+                  <img src="c:\Users\shiva\OneDrive\india qiz logo.png" alt="Know India Quiz 2027 Logo" class="w-full h-full object-contain mix-blend-multiply drop-shadow-sm" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                  <svg viewBox="0 0 120 120" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="54" fill="#1E1B4B" stroke="#D97706" stroke-width="2.5"/>
+                    <circle cx="60" cy="54" r="22" fill="none" stroke="#FFFDF9" stroke-width="1.8"/>
+                    <g stroke="#F97316" stroke-width="1.4">
+                      <line x1="60" y1="32" x2="60" y2="76"/>
+                      <line x1="38" y1="54" x2="82" y2="54"/>
+                      <line x1="44.4" y1="38.4" x2="75.6" y2="69.6"/>
+                      <line x1="75.6" y1="38.4" x2="44.4" y2="69.6"/>
+                    </g>
+                    <circle cx="60" cy="54" r="5" fill="#15803D" stroke="#FFFDF9" stroke-width="1.2"/>
+                    <path d="M28 84 Q60 98 92 84" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                    <text x="60" y="102" text-anchor="middle" fill="#FAF6EE" font-size="8.5" font-weight="700" letter-spacing="1.2" font-family="Plus Jakarta Sans, sans-serif">NATIONAL QUIZ</text>
+                  </svg>
+                </div>
+
+                <div>
+                  <h3 class="font-serif font-bold text-2xl text-indigoDeep">2027 National Edition</h3>
+                  <p class="text-sm text-indigoDeep/70 mt-1">Open to Junior, Senior &amp; College/Open Categories</p>
+                </div>
+
+                <div class="w-full grid grid-cols-3 gap-2.5 pt-2">
+                  <div class="bg-cream rounded-xl p-3 border border-antiqueGold/20">
+                    <div class="font-serif font-bold text-xl text-saffron">100</div>
+                    <div class="text-[11px] font-semibold text-indigoDeep/75">Question Pool</div>
+                  </div>
+                  <div class="bg-cream rounded-xl p-3 border border-antiqueGold/20">
+                    <div class="font-serif font-bold text-xl text-indiaGreen">20</div>
+                    <div class="text-[11px] font-semibold text-indigoDeep/75">Unique Draw</div>
+                  </div>
+                  <div class="bg-cream rounded-xl p-3 border border-antiqueGold/20">
+                    <div class="font-serif font-bold text-xl text-indigoDeep">15m</div>
+                    <div class="text-[11px] font-semibold text-indigoDeep/75">Time Limit</div>
+                  </div>
+                </div>
+
+                <div class="w-full pt-2 border-t border-antiqueGold/20 flex items-center justify-between text-xs text-indigoDeep/75 font-medium">
+                  <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-indiaGreen"></i> Fair &amp; Proctored</span>
+                  <span class="flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-antiqueGold"></i> Digital Entry Pass</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Date-Gated Portal Section: Registration (Phase A) OR Login / Closed (Phase B) -->
+    <section id="portal-section" class="py-12 sm:py-16 bg-cream/70 border-y border-antiqueGold/20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- PHASE A: REGISTRATION FORM (Visible strictly before Jan 3, 2027) -->
+        <div id="phase-a-registration" class="hidden">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-saffron/10 text-saffron text-xs font-bold uppercase tracking-wider mb-3">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Phase A &bull; Registration Open
+            </span>
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl text-indigoDeep">Participant Registration</h2>
+            <p class="text-sm sm:text-base text-indigoDeep/75 mt-2">
+              Register before <strong class="text-indigoDeep">January 3, 2027 (00:00 IST)</strong> to receive your instant downloadable Entry Pass and login credentials for the Preliminary Round.
+            </p>
+          </div>
+
+          <div class="gold-card rounded-3xl p-6 sm:p-10">
+            <form id="registration-form" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="reg-fullname">Full Name *</label>
+                  <input id="reg-fullname" type="text" required placeholder="e.g. Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="reg-institution">School / Institution / College *</label>
+                  <input id="reg-institution" type="text" required placeholder="e.g. Delhi Public School" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="reg-category">Class / Category *</label>
+                  <select id="reg-category" required class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron text-sm">
+                    <option value="">Select category...</option>
+                    <option value="Junior (Class 6–8)">Junior (Class 6–8)</option>
+                    <option value="Senior (Class 9–12)">Senior (Class 9–12)</option>
+                    <option value="Open / College">Open / College</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="reg-city">City &amp; State *</label>
+                  <input id="reg-city" type="text" required placeholder="e.g. Kanpur, Uttar Pradesh" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="reg-email">Email Address *</label>
+                  <input id="reg-email" type="email" required placeholder="e.g. aarav@example.com" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="reg-phone">WhatsApp / Phone Number *</label>
+                  <input id="reg-phone" type="tel" required placeholder="e.g. +91 98765 43210" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron text-sm" />
+                </div>
+              </div>
+
+              <!-- Credentials Box -->
+              <div class="pt-4 border-t border-antiqueGold/20">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h3 class="text-sm font-bold text-indigoDeep">Quiz Login Credentials</h3>
+                    <p class="text-xs text-indigoDeep/65">Use these on January 3, 2027 to access your 20-question quiz.</p>
+                  </div>
+                  <button type="button" id="btn-autogen-creds" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream border border-antiqueGold/40 text-xs font-semibold text-indigoDeep hover:bg-amber-100/60 transition-colors">
+                    <i data-lucide="wand-2" class="w-3.5 h-3.5 text-saffron"></i>
+                    Auto-Generate Credentials
+                  </button>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="reg-username">Chosen Username *</label>
+                    <input id="reg-username" type="text" required placeholder="e.g. aarav_2027" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="reg-password">Chosen Password *</label>
+                    <input id="reg-password" type="text" required minlength="6" placeholder="Min. 6 characters" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <div id="reg-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p class="text-xs text-indigoDeep/65 flex items-center gap-1.5">
+                  <i data-lucide="info" class="w-4 h-4 text-antiqueGold flex-shrink-0"></i>
+                  Participant login opens automatically on Jan 3, 2027.
+                </p>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-indigoDeep text-ivory font-semibold hover:bg-saffron transition-all shadow-md">
+                  <i data-lucide="ticket" class="w-5 h-5"></i>
+                  <span>Complete Registration &amp; Get Entry Pass</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- PHASE B: REGISTRATIONS CLOSED + PARTICIPANT LOGIN (Visible strictly On/After Jan 3, 2027) -->
+        <div id="phase-b-live" class="hidden space-y-6">
+          <!-- Closed Notice Card -->
+          <div class="cream-card rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border-l-4 border-l-saffron">
+            <div class="w-11 h-11 rounded-xl bg-saffron/15 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="calendar-x-2" class="w-6 h-6 text-saffron"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-lg text-indigoDeep">Registrations Closed on January 3, 2027</h3>
+              <p class="text-sm text-indigoDeep/75">
+                The registration window has officially concluded. Registered participants may now sign in below to begin their unique 20-question Preliminary Round.
+              </p>
+            </div>
+          </div>
+
+          <!-- Participant Login Box -->
+          <div class="gold-card rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto">
+            <div class="text-center mb-6">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indiaGreen/10 text-indiaGreen text-xs font-bold uppercase tracking-wider mb-3">
+                <i data-lucide="radio" class="w-3.5 h-3.5"></i> Phase B &bull; Live Quiz Portal
+              </span>
+              <h2 class="font-serif font-bold text-3xl text-indigoDeep">Participant Login</h2>
+              <p class="text-sm text-indigoDeep/75 mt-1">Sign in with your registered Username &amp; Password to launch your quiz.</p>
+            </div>
+
+            <form id="participant-login-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="login-username">Username</label>
+                <input id="login-username" type="text" required placeholder="Enter your username" class="w-full px-4 py-3 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-indiaGreen/40 focus:border-indiaGreen text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wide text-indigoDeep/80 mb-1.5" for="login-password">Password</label>
+                <input id="login-password" type="password" required placeholder="Enter your password" class="w-full px-4 py-3 rounded-xl bg-ivory border border-antiqueGold/35 focus:outline-none focus:ring-2 focus:ring-indiaGreen/40 focus:border-indiaGreen text-sm" />
+              </div>
+              <div id="login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indiaGreen text-white font-semibold hover:bg-green-800 transition-all shadow-md">
+                <i data-lucide="log-in" class="w-5 h-5"></i>
+                <span>Sign In &amp; Start 20-Question Quiz</span>
+              </button>
+            </form>
+
+            <!-- Subtle helper note for demo testing -->
+            <div class="mt-6 pt-4 border-t border-antiqueGold/20 text-center">
+              <p class="text-xs text-indigoDeep/60">
+                Sample registered accounts: <code class="px-1.5 py-0.5 rounded bg-cream font-semibold">arjun_demo</code> / <code class="px-1.5 py-0.5 rounded bg-cream font-semibold">India2027</code> &nbsp;|&nbsp; <code class="px-1.5 py-0.5 rounded bg-cream font-semibold">meera_demo</code> / <code class="px-1.5 py-0.5 rounded bg-cream font-semibold">Bharat2027</code>
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Event Details: About -->
+    <section id="about" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-antiqueGold">About The Competition</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-indigoDeep mt-2">Six Pillars of Indian Knowledge</h2>
+        <p class="text-sm sm:text-base text-indigoDeep/75 mt-3">
+          Our 100-question national pool spans six curated disciplines. Every registered participant automatically receives a unique, randomly shuffled draw of 20 questions.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="gold-card rounded-2xl p-6 hover:-translate-y-0.5 transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-saffron/10 flex items-center justify-center mb-4">
+            <i data-lucide="landmark" class="w-5 h-5 text-saffron"></i>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-indigoDeep">History</h3>
+          <p class="text-sm text-indigoDeep/75 mt-1.5">From the Indus Valley Civilization and Mauryan Empire to the Indian Freedom Struggle and post-independence milestones.</p>
+        </div>
+        <div class="gold-card rounded-2xl p-6 hover:-translate-y-0.5 transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-indigoDeep/10 flex items-center justify-center mb-4">
+            <i data-lucide="scale" class="w-5 h-5 text-indigoDeep"></i>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-indigoDeep">Polity &amp; Constitution</h3>
+          <p class="text-sm text-indigoDeep/75 mt-1.5">Constitutional articles, fundamental rights, parliamentary structure, judiciary, and landmark amendments.</p>
+        </div>
+        <div class="gold-card rounded-2xl p-6 hover:-translate-y-0.5 transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-indiaGreen/10 flex items-center justify-center mb-4">
+            <i data-lucide="mountain" class="w-5 h-5 text-indiaGreen"></i>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-indigoDeep">Geography</h3>
+          <p class="text-sm text-indigoDeep/75 mt-1.5">River systems, mountain ranges, national parks, coastal plains, monsoon patterns, and state capitals.</p>
+        </div>
+        <div class="gold-card rounded-2xl p-6 hover:-translate-y-0.5 transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-saffron/10 flex items-center justify-center mb-4">
+            <i data-lucide="rocket" class="w-5 h-5 text-saffron"></i>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-indigoDeep">Science &amp; Space</h3>
+          <p class="text-sm text-indigoDeep/75 mt-1.5">ISRO missions (Chandrayaan, Aditya-L1, Gaganyaan), Nobel laureates, digital public infrastructure, and discoveries.</p>
+        </div>
+        <div class="gold-card rounded-2xl p-6 hover:-translate-y-0.5 transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-indiaGreen/10 flex items-center justify-center mb-4">
+            <i data-lucide="indian-rupee" class="w-5 h-5 text-indiaGreen"></i>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-indigoDeep">Economy</h3>
+          <p class="text-sm text-indigoDeep/75 mt-1.5">RBI, Five-Year Plans, economic reforms, GST, UPI, agriculture, and India's global trade footprint.</p>
+        </div>
+        <div class="gold-card rounded-2xl p-6 hover:-translate-y-0.5 transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-indigoDeep/10 flex items-center justify-center mb-4">
+            <i data-lucide="book-open" class="w-5 h-5 text-indigoDeep"></i>
+          </div>
+          <h3 class="font-serif font-bold text-xl text-indigoDeep">Culture &amp; Literature</h3>
+          <p class="text-sm text-indigoDeep/75 mt-1.5">Classical dances, music gharanas, UNESCO heritage sites, iconic authors, epics, and festivals of India.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stages & Timeline -->
+    <section id="stages" class="py-14 sm:py-16 bg-cream/60 border-y border-antiqueGold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-antiqueGold">Competition Roadmap</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-indigoDeep mt-2">Stages &amp; Timeline</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="gold-card rounded-2xl p-6 relative overflow-hidden">
+            <span class="absolute top-4 right-4 text-4xl font-serif font-extrabold text-antiqueGold/15">01</span>
+            <div class="inline-block px-3 py-1 rounded-full bg-saffron/10 text-saffron text-xs font-bold mb-3">Until Jan 2, 2027</div>
+            <h3 class="font-serif font-bold text-xl text-indigoDeep">Open Registration</h3>
+            <p class="text-sm text-indigoDeep/75 mt-2">
+              Submit your registration online, create your quiz credentials, and immediately download or print your official Entry Pass (`KIQ27-XXXX`).
+            </p>
+          </div>
+          <div class="gold-card rounded-2xl p-6 relative overflow-hidden">
+            <span class="absolute top-4 right-4 text-4xl font-serif font-extrabold text-antiqueGold/15">02</span>
+            <div class="inline-block px-3 py-1 rounded-full bg-indiaGreen/10 text-indiaGreen text-xs font-bold mb-3">Jan 3, 2027 (00:00 IST)</div>
+            <h3 class="font-serif font-bold text-xl text-indigoDeep">Online Preliminary Round</h3>
+            <p class="text-sm text-indigoDeep/75 mt-2">
+              Sign in with your credentials to attempt 20 uniquely drawn questions from our 100-question national bank within a 15-minute timed window.
+            </p>
+          </div>
+          <div class="gold-card rounded-2xl p-6 relative overflow-hidden">
+            <span class="absolute top-4 right-4 text-4xl font-serif font-extrabold text-antiqueGold/15">03</span>
+            <div class="inline-block px-3 py-1 rounded-full bg-indigoDeep/10 text-indigoDeep text-xs font-bold mb-3">To Be Announced</div>
+            <h3 class="font-serif font-bold text-xl text-indigoDeep">Host Review &amp; Grand Finale</h3>
+            <p class="text-sm text-indigoDeep/75 mt-2">
+              All submissions are privately reviewed by host Abhinav Mishra. Top scorers and fastest finishers advance to the Grand Finale stage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules & FAQ -->
+    <section id="rules" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-10">
+        <!-- Rules -->
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-antiqueGold">Integrity &amp; Format</span>
+          <h2 class="font-serif font-bold text-3xl text-indigoDeep mt-2 mb-6">Official Rules</h2>
+          <div class="space-y-3">
+            <div class="cream-card rounded-xl p-4 flex gap-3.5 items-start">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-indiaGreen flex-shrink-0 mt-0.5"></i>
+              <p class="text-sm text-indigoDeep/85"><strong>Unique 20-Question Draw:</strong> Each participant receives a randomized, unique 20-question set from the 100-question bank.</p>
+            </div>
+            <div class="cream-card rounded-xl p-4 flex gap-3.5 items-start">
+              <i data-lucide="timer" class="w-5 h-5 text-saffron flex-shrink-0 mt-0.5"></i>
+              <p class="text-sm text-indigoDeep/85"><strong>15-Minute Countdown:</strong> The timer starts immediately upon signing in. Unsubmitted attempts auto-submit when the clock hits 00:00.</p>
+            </div>
+            <div class="cream-card rounded-xl p-4 flex gap-3.5 items-start">
+              <i data-lucide="eye-off" class="w-5 h-5 text-indigoDeep flex-shrink-0 mt-0.5"></i>
+              <p class="text-sm text-indigoDeep/85"><strong>Anti-Tab-Switch Monitoring:</strong> Switching browser tabs or minimizing the window triggers a warning and is logged with your attempt.</p>
+            </div>
+            <div class="cream-card rounded-xl p-4 flex gap-3.5 items-start">
+              <i data-lucide="lock" class="w-5 h-5 text-antiqueGold flex-shrink-0 mt-0.5"></i>
+              <p class="text-sm text-indigoDeep/85"><strong>Strict Result Privacy:</strong> Scores, answer keys, and leaderboards are strictly confidential and visible only to the host after review.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq">
+          <span class="text-xs font-bold uppercase tracking-widest text-antiqueGold">Common Queries</span>
+          <h2 class="font-serif font-bold text-3xl text-indigoDeep mt-2 mb-6">Frequently Asked Questions</h2>
+          <div class="space-y-3">
+            <details class="gold-card rounded-xl p-4 group">
+              <summary class="font-semibold text-sm text-indigoDeep cursor-pointer flex items-center justify-between list-none">
+                <span>Why can't I see the Participant Login box right now?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-antiqueGold group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="text-xs sm:text-sm text-indigoDeep/75 mt-2.5 leading-relaxed">
+                The portal is strictly date-gated. Before January 3, 2027 (00:00 IST), only Registration is open. Once the clock strikes Jan 3, 2027, registrations close and the Participant Login portal opens automatically.
+              </p>
+            </details>
+            <details class="gold-card rounded-xl p-4 group">
+              <summary class="font-semibold text-sm text-indigoDeep cursor-pointer flex items-center justify-between list-none">
+                <span>Will I see my score right after submitting the quiz?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-antiqueGold group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="text-xs sm:text-sm text-indigoDeep/75 mt-2.5 leading-relaxed">
+                No. To maintain competition fairness, participants receive only a neutral confirmation receipt upon submission. All scores and answer records are kept strictly inside the host's private dashboard.
+              </p>
+            </details>
+            <details class="gold-card rounded-xl p-4 group">
+              <summary class="font-semibold text-sm text-indigoDeep cursor-pointer flex items-center justify-between list-none">
+                <span>Is there any registration fee?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-antiqueGold group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="text-xs sm:text-sm text-indigoDeep/75 mt-2.5 leading-relaxed">
+                No! Know India Quiz 2027 is completely free and open to students and general knowledge enthusiasts across India.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (With discreet Host Access Lock Trigger) -->
+  <footer id="main-footer" class="bg-indigoDeep text-ivory mt-auto border-t-4 border-antiqueGold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-ivory p-1 flex-shrink-0 shadow-sm flex items-center justify-center">
+            <img src="india qiz logo_2.png" alt="Know India Quiz 2027 Logo" class="w-full h-full object-contain mix-blend-multiply" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <i data-lucide="award" class="hidden w-5 h-5 text-indigoDeep"></i>
+          </div>
+          <div>
+            <h4 class="font-serif font-bold text-lg">Know India Quiz <span class="text-saffron">2027</span></h4>
+            <p class="text-xs text-ivory/70 mt-1">An Open National-Level Online General Knowledge Competition &bull; Hosted by Abhinav Mishra</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-ivory/60">
+          <span>&copy; 2027 Know India Quiz</span>
+          <span>&bull;</span>
+          <!-- Discreet Host Access Trigger -->
+          <button id="host-access-trigger" type="button" class="inline-flex items-center gap-1 text-ivory/45 hover:text-saffron transition-colors">
+            <i data-lucide="lock" class="w-3 h-3"></i>
+            <span>Host Access</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FOCUS MODE: LIVE 20-QUESTION QUIZ INTERFACE                           -->
+  <!-- ===================================================================== -->
+  <section id="quiz-focus-view" class="hidden min-h-screen flex flex-col bg-ivory">
+    <!-- Quiz Sticky Header -->
+    <div class="sticky top-[5px] z-30 bg-white border-b border-antiqueGold/30 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-indigoDeep text-ivory flex items-center justify-center font-serif font-bold text-sm">KIQ</div>
+          <div>
+            <div class="font-serif font-bold text-sm sm:text-base text-indigoDeep leading-tight">Preliminary Round &bull; <span id="quiz-header-mode">Live Quiz</span></div>
+            <div class="text-xs text-indigoDeep/65" id="quiz-participant-label">Participant: --</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Tab-Switch Warning Pill -->
+          <div id="tab-warning-badge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+            <span>Tab Warnings: <span id="tab-warning-count">0</span></span>
+          </div>
+
+          <!-- 15-Min Countdown Timer -->
+          <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-cream border border-antiqueGold/40 font-mono font-bold text-base sm:text-lg text-indigoDeep" id="quiz-timer-box">
+            <i data-lucide="timer" class="w-4 h-4 text-saffron"></i>
+            <span id="quiz-timer">15:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Body -->
+    <div class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Main Question Card -->
+        <div class="lg:col-span-8 flex flex-col">
+          <div class="gold-card rounded-3xl p-6 sm:p-8 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-5 pb-3 border-b border-antiqueGold/20">
+              <span class="text-xs font-bold uppercase tracking-wider text-saffron" id="quiz-q-number">Question 1 of 20</span>
+              <span class="px-2.5 py-1 rounded-full bg-cream border border-antiqueGold/30 text-xs font-semibold text-indigoDeep" id="quiz-q-category">History</span>
+            </div>
+
+            <h2 class="font-serif font-bold text-xl sm:text-2xl text-indigoDeep leading-snug mb-6" id="quiz-q-text">
+              Loading question...
+            </h2>
+
+            <div id="quiz-options-container" class="space-y-3 mb-8">
+              <!-- Options rendered dynamically -->
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-auto pt-4 border-t border-antiqueGold/20 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button type="button" id="quiz-prev-btn" class="px-4 py-2.5 rounded-xl bg-cream border border-antiqueGold/35 text-sm font-semibold text-indigoDeep hover:bg-amber-100/60 disabled:opacity-40 transition-colors">
+                  &larr; Previous
+                </button>
+                <button type="button" id="quiz-clear-btn" class="px-3.5 py-2.5 rounded-xl bg-white border border-antiqueGold/30 text-xs font-semibold text-indigoDeep/70 hover:text-red-600 hover:border-red-300 transition-colors">
+                  Clear Response
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="quiz-next-btn" class="px-5 py-2.5 rounded-xl bg-indigoDeep text-ivory text-sm font-semibold hover:bg-saffron transition-colors">
+                  Next &rarr;
+                </button>
+                <button type="button" id="quiz-submit-trigger" class="px-5 py-2.5 rounded-xl bg-indiaGreen text-white text-sm font-semibold hover:bg-green-800 transition-colors shadow-sm">
+                  Submit Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Palette (1–20) -->
+        <div class="lg:col-span-4">
+          <div class="gold-card rounded-3xl p-5 sticky top-24">
+            <h3 class="font-serif font-bold text-lg text-indigoDeep mb-3">Question Palette</h3>
+            <div class="flex flex-wrap gap-3 text-[11px] font-medium text-indigoDeep/75 mb-4">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indiaGreen inline-block"></span> Answered</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cream border border-antiqueGold/50 inline-block"></span> Unanswered</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigoDeep ring-2 ring-saffron inline-block"></span> Current</span>
+            </div>
+
+            <div id="quiz-palette" class="grid grid-cols-5 gap-2 mb-5">
+              <!-- Buttons 1–20 -->
+            </div>
+
+            <div class="cream-card rounded-xl p-3 text-xs text-indigoDeep/80 space-y-1">
+              <div class="flex justify-between"><span>Answered:</span><strong id="palette-answered-count">0</strong></div>
+              <div class="flex justify-between"><span>Remaining:</span><strong id="palette-remaining-count">20</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- NEUTRAL POST-SUBMISSION RECEIPT (CRITICAL PRIVACY RULE)               -->
+  <!-- ===================================================================== -->
+  <section id="quiz-receipt-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-ivory">
+    <div class="gold-card rounded-3xl max-w-lg w-full p-8 sm:p-10 text-center space-y-5">
+      <div class="w-16 h-16 mx-auto rounded-full bg-indiaGreen/10 border-2 border-indiaGreen/30 flex items-center justify-center">
+        <i data-lucide="check-circle-2" class="w-9 h-9 text-indiaGreen"></i>
+      </div>
+      <div>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-indigoDeep">Thank You — Your Responses Have Been Recorded</h2>
+        <p class="text-sm text-indigoDeep/75 mt-2">
+          Your Preliminary Round submission for <strong>Know India Quiz 2027</strong> has been securely saved. Official results will be announced privately by the host after evaluation.
+        </p>
+      </div>
+      <div class="cream-card rounded-2xl p-4 text-left text-sm space-y-2">
+        <div class="flex justify-between"><span class="text-indigoDeep/65">Registration ID:</span><strong class="font-mono text-indigoDeep" id="receipt-reg-id">--</strong></div>
+        <div class="flex justify-between"><span class="text-indigoDeep/65">Participant Name:</span><strong class="text-indigoDeep" id="receipt-name">--</strong></div>
+        <div class="flex justify-between"><span class="text-indigoDeep/65">Submitted At:</span><strong class="text-indigoDeep text-xs" id="receipt-timestamp">--</strong></div>
+      </div>
+      <button type="button" id="receipt-home-btn" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigoDeep text-ivory font-semibold hover:bg-saffron transition-colors">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span>Return to Home</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PARTICIPANT ENTRY PASS (Printable / Downloadable)              -->
+  <!-- ===================================================================== -->
+  <div id="entry-pass-modal" class="hidden fixed inset-0 z-50 bg-indigoDeep/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl my-auto">
+      <div id="printable-pass-area" class="bg-ivory rounded-3xl border-2 border-antiqueGold shadow-2xl overflow-hidden">
+        <div class="tricolor-ribbon"></div>
+        <div class="p-6 sm:p-8">
+          <div class="flex items-start justify-between gap-4 border-b border-antiqueGold/30 pb-5 mb-5">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-ivory border border-antiqueGold/30 p-1 flex-shrink-0 flex items-center justify-center">
+                <img src="india qiz logo_2.png" alt="Know India Quiz 2027 Logo" class="w-full h-full object-contain mix-blend-multiply" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                <i data-lucide="award" class="hidden w-7 h-7 text-saffron"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-saffron">Official Digital Entry Pass</span>
+                <h3 class="font-serif font-extrabold text-2xl sm:text-3xl text-indigoDeep mt-0.5">Know India Quiz 2027</h3>
+                <p class="text-xs text-indigoDeep/70">National Online GK Competition &bull; Hosted by Abhinav Mishra</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] font-bold uppercase text-indigoDeep/60">Registration ID</div>
+              <div id="pass-reg-id" class="font-mono font-extrabold text-lg text-indiaGreen bg-indiaGreen/10 px-3 py-1 rounded-lg border border-indiaGreen/25">KIQ27-0000</div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-12 gap-6 items-center">
+            <div class="sm:col-span-8 space-y-2.5 text-sm">
+              <div class="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-indigoDeep/55">Full Name</div>
+                  <div id="pass-fullname" class="font-bold text-indigoDeep">--</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-indigoDeep/55">Category</div>
+                  <div id="pass-category" class="font-semibold text-indigoDeep">--</div>
+                </div>
+                <div class="col-span-2">
+                  <div class="text-[10px] font-bold uppercase text-indigoDeep/55">School / Institution</div>
+                  <div id="pass-institution" class="font-semibold text-indigoDeep">--</div>
+                </div>
+                <div class="col-span-2">
+                  <div class="text-[10px] font-bold uppercase text-indigoDeep/55">City &amp; State</div>
+                  <div id="pass-city" class="font-semibold text-indigoDeep">--</div>
+                </div>
+              </div>
+
+              <!-- Login Credentials Summary -->
+              <div class="mt-3 p-3.5 rounded-xl bg-cream border border-antiqueGold/35">
+                <div class="text-[10px] font-bold uppercase text-antiqueGold mb-1.5">Quiz Login Credentials (Save Carefully)</div>
+                <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs">
+                  <span>Username: <strong id="pass-username" class="font-mono text-indigoDeep">--</strong></span>
+                  <span>Password: <strong id="pass-password" class="font-mono text-indigoDeep">--</strong></span>
+                </div>
+              </div>
+
+              <div class="text-xs text-indigoDeep/75 pt-1 flex items-center gap-1.5">
+                <i data-lucide="calendar" class="w-4 h-4 text-saffron"></i>
+                <span><strong>Preliminary Round:</strong> January 3, 2027 (00:00 IST) &bull; Online</span>
+              </div>
+            </div>
+
+            <!-- Stylized Inline SVG QR Code Placeholder -->
+            <div class="sm:col-span-4 flex flex-col items-center">
+              <div class="p-2.5 bg-white rounded-2xl border border-antiqueGold/40 shadow-sm">
+                <svg viewBox="0 0 100 100" class="w-28 h-28" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="100" height="100" fill="#FFFDF9"/>
+                  <rect x="6" y="6" width="24" height="24" fill="none" stroke="#1E1B4B" stroke-width="5"/>
+                  <rect x="13" y="13" width="10" height="10" fill="#F97316"/>
+                  <rect x="70" y="6" width="24" height="24" fill="none" stroke="#1E1B4B" stroke-width="5"/>
+                  <rect x="77" y="13" width="10" height="10" fill="#15803D"/>
+                  <rect x="6" y="70" width="24" height="24" fill="none" stroke="#1E1B4B" stroke-width="5"/>
+                  <rect x="13" y="77" width="10" height="10" fill="#1E1B4B"/>
+                  <!-- QR Pattern blocks -->
+                  <g fill="#1E1B4B">
+                    <rect x="38" y="8" width="6" height="6"/><rect x="50" y="8" width="6" height="6"/><rect x="44" y="18" width="12" height="6"/>
+                    <rect x="38" y="28" width="6" height="6"/><rect x="56" y="28" width="6" height="6"/>
+                    <rect x="8" y="38" width="6" height="6"/><rect x="20" y="44" width="6" height="12"/><rect x="32" y="38" width="12" height="6"/>
+                    <rect x="48" y="44" width="10" height="10" fill="#D97706"/>
+                    <rect x="64" y="38" width="8" height="6"/><rect x="78" y="42" width="14" height="6"/><rect x="68" y="54" width="6" height="12"/>
+                    <rect x="38" y="62" width="6" height="10"/><rect x="50" y="66" width="12" height="6"/><rect x="78" y="68" width="12" height="6"/>
+                    <rect x="44" y="80" width="14" height="6"/><rect x="64" y="80" width="6" height="12"/><rect x="78" y="82" width="12" height="10"/>
+                  </g>
+                </svg>
+              </div>
+              <span class="text-[10px] font-semibold text-indigoDeep/60 mt-1.5">Verified Pass Token</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons (Hidden when printing) -->
+        <div class="no-print px-6 sm:px-8 py-4 bg-cream border-t border-antiqueGold/25 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-print-pass" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigoDeep text-ivory text-xs font-semibold hover:bg-saffron transition-colors">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              Print / Save as PDF
+            </button>
+            <button type="button" id="btn-download-pass" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-antiqueGold/40 text-indigoDeep text-xs font-semibold hover:bg-amber-50 transition-colors">
+              <i data-lucide="download" class="w-4 h-4 text-indiaGreen"></i>
+              Download Summary (.txt)
+            </button>
+          </div>
+          <button type="button" id="btn-close-pass" class="px-4 py-2 rounded-xl text-xs font-semibold text-indigoDeep/70 hover:text-indigoDeep">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: SUBMIT QUIZ CONFIRMATION                                       -->
+  <!-- ===================================================================== -->
+  <div id="submit-confirm-modal" class="hidden fixed inset-0 z-50 bg-indigoDeep/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="gold-card rounded-3xl max-w-md w-full p-6 sm:p-8 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-saffron/15 flex items-center justify-center">
+        <i data-lucide="help-circle" class="w-6 h-6 text-saffron"></i>
+      </div>
+      <h3 class="font-serif font-bold text-2xl text-indigoDeep">Submit Your Quiz?</h3>
+      <p class="text-sm text-indigoDeep/75" id="submit-confirm-text">
+        You have answered 0 out of 20 questions. Once submitted, you cannot change your answers.
+      </p>
+      <div class="flex gap-3 pt-2">
+        <button type="button" id="btn-cancel-submit" class="flex-1 py-2.5 rounded-xl bg-cream border border-antiqueGold/35 text-sm font-semibold text-indigoDeep">
+          Review Answers
+        </button>
+        <button type="button" id="btn-confirm-submit" class="flex-1 py-2.5 rounded-xl bg-indiaGreen text-white text-sm font-semibold hover:bg-green-800">
+          Yes, Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: HOST LOGIN                                                     -->
+  <!-- ===================================================================== -->
+  <div id="host-login-modal" class="hidden fixed inset-0 z-50 bg-indigoDeep/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="gold-card rounded-3xl max-w-sm w-full p-6 sm:p-8 relative">
+      <button type="button" id="close-host-login" class="absolute top-4 right-4 text-indigoDeep/50 hover:text-indigoDeep">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="text-center mb-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-ivory border border-antiqueGold/35 p-1.5 shadow-sm flex items-center justify-center mb-3">
+          <img src="india qiz logo_2.png" alt="Know India Quiz 2027 Logo" class="w-full h-full object-contain mix-blend-multiply" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <i data-lucide="shield" class="hidden w-7 h-7 text-saffron"></i>
+        </div>
+        <h3 class="font-serif font-bold text-2xl text-indigoDeep">Host Access</h3>
+        <p class="text-xs text-indigoDeep/65 mt-1">Restricted dashboard for Abhinav Mishra</p>
+      </div>
+      <form id="host-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-indigoDeep/75 mb-1.5" for="host-passcode-input">Host Passcode</label>
+          <input id="host-passcode-input" type="password" required placeholder="Enter passcode" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:ring-2 focus:ring-saffron/40 text-sm" />
+        </div>
+        <div id="host-login-error" class="hidden text-xs text-red-600 font-medium"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigoDeep text-ivory font-semibold text-sm hover:bg-saffron transition-colors">
+          Unlock Host Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN OVERLAY: HOST DASHBOARD (4 TABS)                          -->
+  <!-- ===================================================================== -->
+  <div id="host-dashboard-overlay" class="hidden fixed inset-0 z-50 bg-ivory overflow-y-auto flex flex-col">
+    <div class="tricolor-ribbon"></div>
+    <!-- Host Top Bar -->
+    <header class="bg-indigoDeep text-ivory sticky top-[5px] z-20 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-saffron flex items-center justify-center font-bold text-sm">HM</div>
+          <div>
+            <h2 class="font-serif font-bold text-base sm:text-lg leading-tight">Host Control Dashboard</h2>
+            <p class="text-[11px] text-ivory/70">Know India Quiz 2027 &bull; Private Admin View</p>
+          </div>
+        </div>
+        <button type="button" id="btn-exit-host" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Exit Host Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+      <!-- Host Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6 border-b border-antiqueGold/25 pb-3">
+        <button type="button" data-host-tab="questions" class="host-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigoDeep text-ivory">
+          1. Question Bank (<span id="host-q-count-badge">100</span>)
+        </button>
+        <button type="button" data-host-tab="participants" class="host-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream text-indigoDeep hover:bg-amber-100/60">
+          2. Registered Participants (<span id="host-p-count-badge">0</span>)
+        </button>
+        <button type="button" data-host-tab="leaderboard" class="host-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream text-indigoDeep hover:bg-amber-100/60">
+          3. Answer Records &amp; Leaderboard
+        </button>
+        <button type="button" data-host-tab="preview" class="host-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream text-indigoDeep hover:bg-amber-100/60">
+          4. Quiz Preview &amp; Phase Switch
+        </button>
+      </div>
+
+      <!-- TAB 1: QUESTION BANK MANAGER -->
+      <div id="host-tab-questions" class="host-tab-panel space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <input id="host-q-search" type="text" placeholder="Search questions..." class="px-3.5 py-2 rounded-xl bg-white border border-antiqueGold/35 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-saffron/30" />
+            <select id="host-q-filter" class="px-3.5 py-2 rounded-xl bg-white border border-antiqueGold/35 text-sm focus:outline-none focus:ring-2 focus:ring-saffron/30">
+              <option value="ALL">All Categories</option>
+              <option value="History">History</option>
+              <option value="Polity & Constitution">Polity &amp; Constitution</option>
+              <option value="Geography">Geography</option>
+              <option value="Science & Space">Science &amp; Space</option>
+              <option value="Economy">Economy</option>
+              <option value="Culture & Literature">Culture &amp; Literature</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-open-bulk-import" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cream border border-antiqueGold/40 text-xs font-semibold text-indigoDeep hover:bg-amber-100/60">
+              <i data-lucide="upload" class="w-4 h-4"></i> Bulk Import JSON/CSV
+            </button>
+            <button type="button" id="btn-open-add-q" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-saffron text-white text-xs font-semibold hover:bg-orange-600 shadow-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add New Question
+            </button>
+          </div>
+        </div>
+
+        <div class="gold-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto max-h-[60vh]">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-cream border-b border-antiqueGold/30 sticky top-0 text-[11px] uppercase tracking-wider text-indigoDeep/75">
+                <tr>
+                  <th class="p-3.5">ID</th>
+                  <th class="p-3.5">Category</th>
+                  <th class="p-3.5 min-w-[280px]">Question &amp; Options</th>
+                  <th class="p-3.5">Correct</th>
+                  <th class="p-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="host-questions-tbody" class="divide-y divide-antiqueGold/15">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: REGISTERED PARTICIPANTS -->
+      <div id="host-tab-participants" class="host-tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <input id="host-p-search" type="text" placeholder="Search by name, Reg ID, username, school..." class="px-3.5 py-2 rounded-xl bg-white border border-antiqueGold/35 text-sm w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-saffron/30" />
+          <button type="button" id="btn-export-participants-csv" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indiaGreen text-white text-xs font-semibold hover:bg-green-800 shadow-sm">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Participants CSV
+          </button>
+        </div>
+
+        <div class="gold-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-cream border-b border-antiqueGold/30 text-[11px] uppercase tracking-wider text-indigoDeep/75">
+                <tr>
+                  <th class="p-3.5">Reg ID</th>
+                  <th class="p-3.5">Full Name</th>
+                  <th class="p-3.5">Username</th>
+                  <th class="p-3.5">School / City</th>
+                  <th class="p-3.5">Category</th>
+                  <th class="p-3.5">Contact</th>
+                  <th class="p-3.5">Quiz Status</th>
+                </tr>
+              </thead>
+              <tbody id="host-participants-tbody" class="divide-y divide-antiqueGold/15">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: HOST-ONLY ANSWER RECORDS & LEADERBOARD -->
+      <div id="host-tab-leaderboard" class="host-tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif font-bold text-xl text-indigoDeep">Private Leaderboard &amp; Answer Logs</h3>
+            <p class="text-xs text-indigoDeep/65">Ranked by highest score (/20), then fastest completion time.</p>
+          </div>
+          <button type="button" id="btn-export-leaderboard-csv" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indiaGreen text-white text-xs font-semibold hover:bg-green-800 shadow-sm">
+            <i data-lucide="download" class="w-4 h-4"></i> Export Leaderboard CSV
+          </button>
+        </div>
+
+        <div id="host-leaderboard-container" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- TAB 4: HOST QUIZ PREVIEW & PHASE SWITCH -->
+      <div id="host-tab-preview" class="host-tab-panel hidden">
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Date Phase Simulator -->
+          <div class="gold-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-saffron/15 flex items-center justify-center">
+                <i data-lucide="calendar-cog" class="w-5 h-5 text-saffron"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-indigoDeep">Date-Gated Phase Simulator</h3>
+                <p class="text-xs text-indigoDeep/65">Override the Jan 3, 2027 gate to inspect both public views anytime.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-antiqueGold/30 cursor-pointer">
+                <input type="radio" name="phase-override" value="auto" class="accent-saffron" />
+                <div>
+                  <div class="text-sm font-semibold text-indigoDeep">Auto (Real System Date)</div>
+                  <div class="text-xs text-indigoDeep/65">Automatically switches at Jan 3, 2027 00:00:00 IST.</div>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-antiqueGold/30 cursor-pointer">
+                <input type="radio" name="phase-override" value="before" class="accent-saffron" />
+                <div>
+                  <div class="text-sm font-semibold text-indigoDeep">Simulate: Before Jan 3, 2027 (Registration Phase)</div>
+                  <div class="text-xs text-indigoDeep/65">Shows Registration Form; hides Participant Login completely.</div>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-antiqueGold/30 cursor-pointer">
+                <input type="radio" name="phase-override" value="after" class="accent-saffron" />
+                <div>
+                  <div class="text-sm font-semibold text-indigoDeep">Simulate: On/After Jan 3, 2027 (Live Quiz Phase)</div>
+                  <div class="text-xs text-indigoDeep/65">Closes Registration; reveals Participant Login portal.</div>
+                </div>
+              </label>
+            </div>
+            <p class="text-xs text-indiaGreen font-semibold" id="phase-status-note">Active mode: Auto</p>
+          </div>
+
+          <!-- Launch Host Quiz Preview -->
+          <div class="gold-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indiaGreen/15 flex items-center justify-center">
+                  <i data-lucide="play-circle" class="w-5 h-5 text-indiaGreen"></i>
+                </div>
+                <div>
+                  <h3 class="font-serif font-bold text-lg text-indigoDeep">Host Quiz Preview</h3>
+                  <p class="text-xs text-indigoDeep/65">Test the live 20-question quiz experience before January 3, 2027.</p>
+                </div>
+              </div>
+              <p class="text-sm text-indigoDeep/80 leading-relaxed">
+                This launches the exact focus-mode quiz interface with a random 20-question draw from the current question bank, 15-minute timer, question palette, and tab-switch detector.
+              </p>
+            </div>
+            <button type="button" id="btn-launch-host-preview" class="w-full py-3.5 rounded-xl bg-saffron text-white font-semibold hover:bg-orange-600 transition-all shadow-md flex items-center justify-center gap-2">
+              <i data-lucide="rocket" class="w-5 h-5"></i>
+              <span>Launch Host Quiz Preview</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT QUESTION -->
+  <div id="question-form-modal" class="hidden fixed inset-0 z-[60] bg-indigoDeep/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="gold-card rounded-3xl max-w-lg w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="close-q-modal" class="absolute top-4 right-4 text-indigoDeep/50 hover:text-indigoDeep">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="font-serif font-bold text-2xl text-indigoDeep mb-4" id="q-modal-title">Add New Question</h3>
+      <form id="question-form" class="space-y-4">
+        <input type="hidden" id="q-edit-id" />
+        <div>
+          <label class="block text-xs font-bold uppercase text-indigoDeep/75 mb-1">Category *</label>
+          <select id="q-category" required class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-antiqueGold/35 text-sm">
+            <option value="History">History</option>
+            <option value="Polity & Constitution">Polity &amp; Constitution</option>
+            <option value="Geography">Geography</option>
+            <option value="Science & Space">Science &amp; Space</option>
+            <option value="Economy">Economy</option>
+            <option value="Culture & Literature">Culture &amp; Literature</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-indigoDeep/75 mb-1">Question Text *</label>
+          <textarea id="q-text" rows="2" required placeholder="Enter the question..." class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-antiqueGold/35 text-sm"></textarea>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-indigoDeep/70 mb-1">Option A *</label>
+            <input id="q-opt-0" type="text" required class="w-full px-3 py-2 rounded-xl bg-ivory border border-antiqueGold/35 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-indigoDeep/70 mb-1">Option B *</label>
+            <input id="q-opt-1" type="text" required class="w-full px-3 py-2 rounded-xl bg-ivory border border-antiqueGold/35 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-indigoDeep/70 mb-1">Option C *</label>
+            <input id="q-opt-2" type="text" required class="w-full px-3 py-2 rounded-xl bg-ivory border border-antiqueGold/35 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-indigoDeep/70 mb-1">Option D *</label>
+            <input id="q-opt-3" type="text" required class="w-full px-3 py-2 rounded-xl bg-ivory border border-antiqueGold/35 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-indigoDeep/75 mb-1">Correct Option *</label>
+          <select id="q-correct" required class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-antiqueGold/35 text-sm">
+            <option value="0">Option A</option>
+            <option value="1">Option B</option>
+            <option value="2">Option C</option>
+            <option value="3">Option D</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigoDeep text-ivory font-semibold text-sm hover:bg-saffron transition-colors">
+          Save Question
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK IMPORT JSON/CSV -->
+  <div id="bulk-import-modal" class="hidden fixed inset-0 z-[60] bg-indigoDeep/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="gold-card rounded-3xl max-w-lg w-full p-6 sm:p-8 relative">
+      <button type="button" id="close-bulk-modal" class="absolute top-4 right-4 text-indigoDeep/50 hover:text-indigoDeep">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="font-serif font-bold text-2xl text-indigoDeep mb-2">Bulk Import Questions</h3>
+      <p class="text-xs text-indigoDeep/70 mb-4">
+        Paste a JSON array of objects (<code class="bg-cream px-1 rounded">[{category, question, options:[A,B,C,D], correctIndex}]</code>) OR CSV lines (<code class="bg-cream px-1 rounded">Category,Question,OptA,OptB,OptC,OptD,CorrectIndex(0-3)</code>).
+      </p>
+      <textarea id="bulk-import-textarea" rows="7" placeholder='[{"category":"History","question":"Sample?","options":["A","B","C","D"],"correctIndex":0}]' class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-antiqueGold/35 text-xs font-mono mb-4"></textarea>
+      <button type="button" id="btn-process-bulk-import" class="w-full py-2.5 rounded-xl bg-indiaGreen text-white font-semibold text-sm hover:bg-green-800 transition-colors">
+        Import Questions
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * KNOW INDIA QUIZ 2027 — Core Application Script
+     * ------------------------------------------------
+     * Default Host Passcode: ABHINAV2027
+     * Phase Gate Date: January 3, 2027 00:00:00 IST (+05:30)
+     */
+
+    const HOST_PASSCODE = "ABHINAV2027";
+    const TARGET_EVENT_DATE = new Date("2027-01-03T00:00:00+05:30").getTime();
+    const QUIZ_DURATION_SECONDS = 15 * 60; // 15 minutes
+
+    const STORAGE_KEYS = {
+      QUESTIONS: "kiq27_questions_v1",
+      PARTICIPANTS: "kiq27_participants_v1",
+      ATTEMPTS: "kiq27_attempts_v1",
+      PHASE_OVERRIDE: "kiq27_phase_override_v1", // 'auto' | 'before' | 'after'
+    };
+
+    // -----------------------------------------------------------------------
+    // 100 DISTINCT INDIAN GK QUESTIONS (Pre-populated across 6 categories)
+    // History: 17 | Polity: 17 | Geography: 17 | Science & Space: 17 | Economy: 16 | Culture: 16
+    // -----------------------------------------------------------------------
+    const DEFAULT_QUESTIONS = [
+      // HISTORY (17)
+      { id: 1, category: "History", question: "Which Indus Valley Civilization site is famous for its ancient dockyard?", options: ["Harappa", "Mohenjo-daro", "Lothal", "Kalibangan"], correctIndex: 2 },
+      { id: 2, category: "History", question: "Who was the author of the ancient Indian treatise 'Arthashastra'?", options: ["Kalidasa", "Chanakya (Kautilya)", "Patanjali", "Banabhatta"], correctIndex: 1 },
+      { id: 3, category: "History", question: "In which year did the Battle of Plassey take place?", options: ["1757", "1764", "1857", "1748"], correctIndex: 0 },
+      { id: 4, category: "History", question: "Who founded the Brahmo Samaj in 1828?", options: ["Swami Vivekananda", "Raja Ram Mohan Roy", "Dayananda Saraswati", "Ishwar Chandra Vidyasagar"], correctIndex: 1 },
+      { id: 5, category: "History", question: "The Dandi March (Salt Satyagraha) was launched by Mahatma Gandhi in which year?", options: ["1920", "1928", "1930", "1942"], correctIndex: 2 },
+      { id: 6, category: "History", question: "Which Mauryan emperor embraced Buddhism after the Kalinga War?", options: ["Chandragupta Maurya", "Bindusara", "Ashoka", "Brihadratha"], correctIndex: 2 },
+      { id: 7, category: "History", question: "Who was the first woman president of the Indian National Congress?", options: ["Sarojini Naidu", "Annie Besant", "Indira Gandhi", "Sucheta Kripalani"], correctIndex: 1 },
+      { id: 8, category: "History", question: "Which Mughal emperor built the Buland Darwaza at Fatehpur Sikri?", options: ["Babur", "Humayun", "Akbar", "Shah Jahan"], correctIndex: 2 },
+      { id: 9, category: "History", question: "Who gave the famous slogan 'Give me blood, and I shall give you freedom'?", options: ["Bhagat Singh", "Subhas Chandra Bose", "Bal Gangadhar Tilak", "Lala Lajpat Rai"], correctIndex: 1 },
+      { id: 10, category: "History", question: "The ancient university of Nalanda was located in which modern-day Indian state?", options: ["Uttar Pradesh", "Bihar", "Odisha", "Madhya Pradesh"], correctIndex: 1 },
+      { id: 11, category: "History", question: "Who was the Viceroy of India during the Partition of Bengal in 1905?", options: ["Lord Curzon", "Lord Mountbatten", "Lord Dalhousie", "Lord Ripon"], correctIndex: 0 },
+      { id: 12, category: "History", question: "The Quit India Movement was launched in which month and year?", options: ["August 1942", "March 1942", "January 1940", "August 1947"], correctIndex: 0 },
+      { id: 13, category: "History", question: "Which dynasty constructed the famous Brihadeeswarar Temple at Thanjavur?", options: ["Pallava", "Chola", "Pandya", "Chera"], correctIndex: 1 },
+      { id: 14, category: "History", question: "Who was the first Governor-General of independent India?", options: ["C. Rajagopalachari", "Lord Mountbatten", "Dr. Rajendra Prasad", "Jawaharlal Nehru"], correctIndex: 1 },
+      { id: 15, category: "History", question: "In which year was the Indian National Congress founded?", options: ["1882", "1885", "1890", "1905"], correctIndex: 1 },
+      { id: 16, category: "History", question: "The Iron Pillar of Delhi at Mehrauli is traditionally associated with which ruler?", options: ["Chandragupta II", "Samudragupta", "Harshavardhana", "Prithviraj Chauhan"], correctIndex: 0 },
+      { id: 17, category: "History", question: "Who wrote the book 'Discovery of India'?", options: ["Mahatma Gandhi", "B.R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"], correctIndex: 2 },
+
+      // POLITY & CONSTITUTION (17)
+      { id: 18, category: "Polity & Constitution", question: "Who is known as the Father of the Indian Constitution?", options: ["Mahatma Gandhi", "Dr. B.R. Ambedkar", "Dr. Rajendra Prasad", "B.N. Rau"], correctIndex: 1 },
+      { id: 19, category: "Polity & Constitution", question: "On which date did the Constitution of India come into effect?", options: ["15 August 1947", "26 November 1949", "26 January 1950", "2 October 1950"], correctIndex: 2 },
+      { id: 20, category: "Polity & Constitution", question: "Which Article of the Indian Constitution deals with the Right to Equality?", options: ["Article 14–18", "Article 19–22", "Article 23–24", "Article 25–28"], correctIndex: 0 },
+      { id: 21, category: "Polity & Constitution", question: "What is the minimum age required to become the President of India?", options: ["25 years", "30 years", "35 years", "40 years"], correctIndex: 2 },
+      { id: 22, category: "Polity & Constitution", question: "Which Constitutional Amendment added the words 'Socialist' and 'Secular' to the Preamble?", options: ["42nd Amendment", "44th Amendment", "73rd Amendment", "86th Amendment"], correctIndex: 0 },
+      { id: 23, category: "Polity & Constitution", question: "Who presides over a joint sitting of both Houses of Parliament?", options: ["President of India", "Vice President of India", "Speaker of the Lok Sabha", "Prime Minister"], correctIndex: 2 },
+      { id: 24, category: "Polity & Constitution", question: "Which Article of the Constitution is called the 'Heart and Soul' by Dr. B.R. Ambedkar?", options: ["Article 14", "Article 19", "Article 21", "Article 32"], correctIndex: 3 },
+      { id: 25, category: "Polity & Constitution", question: "How many Fundamental Duties are currently listed in Part IV-A of the Indian Constitution?", options: ["9", "10", "11", "12"], correctIndex: 2 },
+      { id: 26, category: "Polity & Constitution", question: "Who appoints the Chief Justice of India?", options: ["Prime Minister", "President of India", "Law Minister", "Parliament"], correctIndex: 1 },
+      { id: 27, category: "Polity & Constitution", question: "What is the maximum strength of the Rajya Sabha as provided by the Constitution?", options: ["245", "250", "252", "260"], correctIndex: 1 },
+      { id: 28, category: "Polity & Constitution", question: "The Panchayati Raj system was given constitutional status by which Amendment?", options: ["71st Amendment", "73rd Amendment", "74th Amendment", "76th Amendment"], correctIndex: 1 },
+      { id: 29, category: "Polity & Constitution", question: "Which Article guarantees the Right to Life and Personal Liberty?", options: ["Article 19", "Article 20", "Article 21", "Article 22"], correctIndex: 2 },
+      { id: 30, category: "Polity & Constitution", question: "Who is the ex-officio Chairman of the Rajya Sabha?", options: ["President", "Vice President", "Prime Minister", "Deputy Speaker"], correctIndex: 1 },
+      { id: 31, category: "Polity & Constitution", question: "From which country's constitution did India borrow the concept of Directive Principles of State Policy?", options: ["USA", "UK", "Ireland", "Canada"], correctIndex: 2 },
+      { id: 32, category: "Polity & Constitution", question: "Which Schedule of the Indian Constitution lists the 22 officially recognized languages?", options: ["Seventh Schedule", "Eighth Schedule", "Ninth Schedule", "Tenth Schedule"], correctIndex: 1 },
+      { id: 33, category: "Polity & Constitution", question: "What is the term of office for a member of the Lok Sabha?", options: ["4 years", "5 years", "6 years", "7 years"], correctIndex: 1 },
+      { id: 34, category: "Polity & Constitution", question: "Who is the head of the Election Commission of India?", options: ["Solicitor General", "Chief Election Commissioner", "Attorney General", "Cabinet Secretary"], correctIndex: 1 },
+
+      // GEOGRAPHY (17)
+      { id: 35, category: "Geography", question: "Which is the longest river flowing entirely within India?", options: ["Ganga", "Godavari", "Yamuna", "Narmada"], correctIndex: 1 },
+      { id: 36, category: "Geography", question: "Which Indian state has the longest coastline?", options: ["Maharashtra", "Tamil Nadu", "Gujarat", "Andhra Pradesh"], correctIndex: 2 },
+      { id: 37, category: "Geography", question: "The Tropic of Cancer passes through how many Indian states?", options: ["6", "7", "8", "9"], correctIndex: 2 },
+      { id: 38, category: "Geography", question: "Which is the highest mountain peak located in India?", options: ["Mount Everest", "Kangchenjunga", "Nanda Devi", "Kamet"], correctIndex: 1 },
+      { id: 39, category: "Geography", question: "Kaziranga National Park in Assam is world-famous for which animal?", options: ["Asiatic Lion", "One-horned Rhinoceros", "Snow Leopard", "Red Panda"], correctIndex: 1 },
+      { id: 40, category: "Geography", question: "Which is the largest freshwater lake in India?", options: ["Chilika Lake", "Wular Lake", "Dal Lake", "Loktak Lake"], correctIndex: 1 },
+      { id: 41, category: "Geography", question: "The Western Ghats are locally known as Sahyadri in which state?", options: ["Kerala", "Maharashtra", "Tamil Nadu", "Goa"], correctIndex: 1 },
+      { id: 42, category: "Geography", question: "Which pass connects Srinagar to Leh?", options: ["Nathu La", "Zoji La", "Rohtang Pass", "Khyber Pass"], correctIndex: 1 },
+      { id: 43, category: "Geography", question: "Majuli, the world's largest river island, is situated in which river?", options: ["Ganga", "Brahmaputra", "Godavari", "Krishna"], correctIndex: 1 },
+      { id: 44, category: "Geography", question: "Which Indian state is known as the 'Spice Garden of India'?", options: ["Karnataka", "Kerala", "Assam", "Himachal Pradesh"], correctIndex: 1 },
+      { id: 45, category: "Geography", question: "The Gir National Park, the only natural habitat of the Asiatic Lion, is in:", options: ["Rajasthan", "Gujarat", "Madhya Pradesh", "Maharashtra"], correctIndex: 1 },
+      { id: 46, category: "Geography", question: "Which river is popularly referred to as the 'Sorrow of Bihar'?", options: ["Gandak", "Kosi", "Son", "Damodar"], correctIndex: 1 },
+      { id: 47, category: "Geography", question: "Where is the Sundarbans mangrove forest located?", options: ["Odisha", "West Bengal", "Gujarat", "Tamil Nadu"], correctIndex: 1 },
+      { id: 48, category: "Geography", question: "Which plateau is known as the 'Roof of the Deccan'?", options: ["Malwa Plateau", "Chota Nagpur Plateau", "Deccan Plateau", "Ladakh Plateau"], correctIndex: 2 },
+      { id: 49, category: "Geography", question: "Which Indian state is the largest by geographical area?", options: ["Madhya Pradesh", "Maharashtra", "Rajasthan", "Uttar Pradesh"], correctIndex: 2 },
+      { id: 50, category: "Geography", question: "The city of Bengaluru is situated in which state?", options: ["Tamil Nadu", "Kerala", "Karnataka", "Telangana"], correctIndex: 2 },
+      { id: 51, category: "Geography", question: "Which strait separates India from Sri Lanka?", options: ["Strait of Hormuz", "Palk Strait", "Malacca Strait", "Bering Strait"], correctIndex: 1 },
+
+      // SCIENCE & SPACE (17)
+      { id: 52, category: "Science & Space", question: "What is the name of India's first solar mission launched by ISRO in 2023?", options: ["Surya-1", "Aditya-L1", "Bhaskara-X", "Agni-L1"], correctIndex: 1 },
+      { id: 53, category: "Science & Space", question: "On which date did Chandrayaan-3 successfully soft-land near the lunar south pole?", options: ["14 July 2023", "23 August 2023", "2 September 2023", "15 August 2023"], correctIndex: 1 },
+      { id: 54, category: "Science & Space", question: "Who is known as the 'Missile Man of India'?", options: ["Vikram Sarabhai", "Homi J. Bhabha", "Dr. A.P.J. Abdul Kalam", "C.V. Raman"], correctIndex: 2 },
+      { id: 55, category: "Science & Space", question: "Who is regarded as the father of the Indian Space Program?", options: ["Satish Dhawan", "Dr. Vikram Sarabhai", "K. Sivan", "S. Somanath"], correctIndex: 1 },
+      { id: 56, category: "Science & Space", question: "In which year did Sir C.V. Raman win the Nobel Prize in Physics?", options: ["1928", "1930", "1935", "1940"], correctIndex: 1 },
+      { id: 57, category: "Science & Space", question: "National Science Day is celebrated in India every year on:", options: ["28 February", "11 May", "23 August", "15 October"], correctIndex: 0 },
+      { id: 58, category: "Science & Space", question: "What was the name of India's first artificial satellite launched in 1975?", options: ["Bhaskara", "Rohini", "Aryabhata", "INSAT-1A"], correctIndex: 2 },
+      { id: 59, category: "Science & Space", question: "Where is the headquarters of ISRO located?", options: ["Hyderabad", "Thiruvananthapuram", "Bengaluru", "Sriharikota"], correctIndex: 2 },
+      { id: 60, category: "Science & Space", question: "What is the name of ISRO's maiden human spaceflight mission?", options: ["Vyom-1", "Gaganyaan", "Shukrayaan", "Akashyaan"], correctIndex: 1 },
+      { id: 61, category: "Science & Space", question: "Where is the Satish Dhawan Space Centre located?", options: ["Wheeler Island", "Sriharikota", "Thumba", "Chandipur"], correctIndex: 1 },
+      { id: 62, category: "Science & Space", question: "Who was the first Indian citizen to travel to space in 1984?", options: ["Kalpana Chawla", "Rakesh Sharma", "Sunita Williams", "Ravish Malhotra"], correctIndex: 1 },
+      { id: 63, category: "Science & Space", question: "Which Indian mathematician made groundbreaking contributions to infinite series and number theory?", options: ["Aryabhata", "Srinivasa Ramanujan", "Bhaskaracharya", "Varahamihira"], correctIndex: 1 },
+      { id: 64, category: "Science & Space", question: "What was the code name of India's first nuclear test in 1974?", options: ["Operation Shakti", "Smiling Buddha", "Operation Vijay", "Project Meghdoot"], correctIndex: 1 },
+      { id: 65, category: "Science & Space", question: "Which rocket was used to launch Chandrayaan-3?", options: ["PSLV-C54", "LVM3-M4", "GSLV-F12", "SSLV-D2"], correctIndex: 1 },
+      { id: 66, category: "Science & Space", question: "Who is considered the father of the Indian Nuclear Program?", options: ["C.V. Raman", "Homi J. Bhabha", "Vikram Sarabhai", "Meghnad Saha"], correctIndex: 1 },
+      { id: 67, category: "Science & Space", question: "What is the rover of Chandrayaan-3 named?", options: ["Vikram", "Pragyan", "Dhruv", "Arjun"], correctIndex: 1 },
+      { id: 68, category: "Science & Space", question: "Which institution developed India's first indigenous COVID-19 vaccine, Covaxin?", options: ["Serum Institute of India", "Bharat Biotech", "Dr. Reddy's Labs", "Cipla"], correctIndex: 1 },
+
+      // ECONOMY (16)
+      { id: 69, category: "Economy", question: "In which year was the Reserve Bank of India (RBI) established?", options: ["1930", "1935", "1947", "1949"], correctIndex: 1 },
+      { id: 70, category: "Economy", question: "Where is the headquarters of the Reserve Bank of India located?", options: ["New Delhi", "Mumbai", "Kolkata", "Chennai"], correctIndex: 1 },
+      { id: 71, category: "Economy", question: "What does 'UPI' stand for in India's digital payment ecosystem?", options: ["Universal Payment Interface", "Unified Payments Interface", "United Public Index", "Utility Payment Integration"], correctIndex: 1 },
+      { id: 72, category: "Economy", question: "Which organization replaced the Planning Commission of India in 2015?", options: ["Finance Commission", "NITI Aayog", "SEBI", "NABARD"], correctIndex: 1 },
+      { id: 73, category: "Economy", question: "In which year was the Goods and Services Tax (GST) implemented across India?", options: ["2015", "2016", "2017", "2018"], correctIndex: 2 },
+      { id: 74, category: "Economy", question: "Who was the Finance Minister who spearheaded the 1991 economic liberalization reforms?", options: ["P. Chidambaram", "Dr. Manmohan Singh", "Yashwant Sinha", "Pranab Mukherjee"], correctIndex: 1 },
+      { id: 75, category: "Economy", question: "Which Indian city is popularly called the 'Financial Capital of India'?", options: ["New Delhi", "Mumbai", "Bengaluru", "Ahmedabad"], correctIndex: 1 },
+      { id: 76, category: "Economy", question: "The 'Green Revolution' in India primarily boosted the production of:", options: ["Milk", "Wheat and Rice", "Cotton", "Pulses"], correctIndex: 1 },
+      { id: 77, category: "Economy", question: "Who is known as the Father of the White Revolution (Operation Flood) in India?", options: ["M.S. Swaminathan", "Dr. Verghese Kurien", "Tribhuvandas Patel", "Sam Pitroda"], correctIndex: 1 },
+      { id: 78, category: "Economy", question: "Which regulatory body oversees India's stock markets?", options: ["RBI", "IRDAI", "SEBI", "SIDBI"], correctIndex: 2 },
+      { id: 79, category: "Economy", question: "Which is the largest public sector bank in India?", options: ["Punjab National Bank", "Bank of Baroda", "State Bank of India", "Canara Bank"], correctIndex: 2 },
+      { id: 80, category: "Economy", question: "Who designs and approves the Indian Rupee symbol (₹)?", options: ["Raghuram Rajan", "D. Udaya Kumar", "Urjit Patel", "Subhash Garg"], correctIndex: 1 },
+      { id: 81, category: "Economy", question: "Which sector contributes the largest share to India's GDP?", options: ["Agriculture", "Industry", "Services", "Mining"], correctIndex: 2 },
+      { id: 82, category: "Economy", question: "NABARD primarily focuses on financing which sector?", options: ["Aviation", "Agriculture & Rural Development", "IT Exports", "Defense"], correctIndex: 1 },
+      { id: 83, category: "Economy", question: "In which year were 14 major commercial banks nationalized in India?", options: ["1955", "1969", "1980", "1991"], correctIndex: 1 },
+      { id: 84, category: "Economy", question: "Who presents the Union Budget in the Parliament of India?", options: ["President", "RBI Governor", "Finance Minister", "Speaker"], correctIndex: 2 },
+
+      // CULTURE & LITERATURE (16)
+      { id: 85, category: "Culture & Literature", question: "Who wrote the Indian National Anthem 'Jana Gana Mana'?", options: ["Bankim Chandra Chatterjee", "Rabindranath Tagore", "Sarojini Naidu", "Subramania Bharati"], correctIndex: 1 },
+      { id: 86, category: "Culture & Literature", question: "Bharatanatyam is a classical dance form originating from which state?", options: ["Kerala", "Tamil Nadu", "Andhra Pradesh", "Karnataka"], correctIndex: 1 },
+      { id: 87, category: "Culture & Literature", question: "Who authored the national song 'Vande Mataram'?", options: ["Rabindranath Tagore", "Bankim Chandra Chatterjee", "Munshi Premchand", "Mahadevi Verma"], correctIndex: 1 },
+      { id: 88, category: "Culture & Literature", question: "Which Indian epic is attributed to the sage Valmiki?", options: ["Mahabharata", "Ramayana", "Bhagavata Purana", "Raghuvamsha"], correctIndex: 1 },
+      { id: 89, category: "Culture & Literature", question: "Where are the famous Ajanta and Ellora Caves located?", options: ["Madhya Pradesh", "Maharashtra", "Karnataka", "Gujarat"], correctIndex: 1 },
+      { id: 90, category: "Culture & Literature", question: "Kathakali classical dance-drama belongs to which Indian state?", options: ["Tamil Nadu", "Kerala", "Odisha", "Assam"], correctIndex: 1 },
+      { id: 91, category: "Culture & Literature", question: "Who wrote the famous Hindi novel 'Godan'?", options: ["Jaishankar Prasad", "Munshi Premchand", "Suryakant Tripathi Nirala", "Harivansh Rai Bachchan"], correctIndex: 1 },
+      { id: 92, category: "Culture & Literature", question: "The Sun Temple at Konark is situated in which state?", options: ["West Bengal", "Odisha", "Bihar", "Andhra Pradesh"], correctIndex: 1 },
+      { id: 93, category: "Culture & Literature", question: "Which musical instrument is Pandit Ravi Shankar globally renowned for playing?", options: ["Tabla", "Sitar", "Sarod", "Flute"], correctIndex: 1 },
+      { id: 94, category: "Culture & Literature", question: "Who was the first Indian to win the Nobel Prize in Literature?", options: ["R.K. Narayan", "Rabindranath Tagore", "Ruskin Bond", "Vikram Seth"], correctIndex: 1 },
+      { id: 95, category: "Culture & Literature", question: "Bihu is the major harvest festival of which state?", options: ["Manipur", "Assam", "Tripura", "Meghalaya"], correctIndex: 1 },
+      { id: 96, category: "Culture & Literature", question: "The classical dance form 'Odissi' originates from:", options: ["Odisha", "Gujarat", "Uttar Pradesh", "Punjab"], correctIndex: 0 },
+      { id: 97, category: "Culture & Literature", question: "Which city is known as the 'Pink City' of India?", options: ["Udaipur", "Jodhpur", "Jaipur", "Bikaner"], correctIndex: 2 },
+      { id: 98, category: "Culture & Literature", question: "Who wrote 'Malgudi Days'?", options: ["R.K. Narayan", "Mulk Raj Anand", "Khushwant Singh", "Chetan Bhagat"], correctIndex: 0 },
+      { id: 99, category: "Culture & Literature", question: "Pongal is a famous harvest festival predominantly celebrated in:", options: ["Kerala", "Tamil Nadu", "Maharashtra", "West Bengal"], correctIndex: 1 },
+      { id: 100, category: "Culture & Literature", question: "Which monument in Agra was built by Shah Jahan in memory of Mumtaz Mahal?", options: ["Red Fort", "Taj Mahal", "Humayun's Tomb", "Qutub Minar"], correctIndex: 1 }
+    ];
+
+    // Pre-populated sample registrants (including the 2 required demo accounts)
+    const DEFAULT_PARTICIPANTS = [
+      {
+        regId: "KIQ27-1001",
+        fullName: "Arjun Verma",
+        institution: "Kendriya Vidyalaya No. 1",
+        category: "Senior (Class 9–12)",
+        cityState: "Lucknow, Uttar Pradesh",
+        email: "arjun.verma@example.com",
+        phone: "+91 98765 11001",
+        username: "arjun_demo",
+        password: "India2027",
+        assignedQuestionIds: null,
+        status: "Not Started",
+        registeredAt: "2026-12-10T10:15:00.000Z"
+      },
+      {
+        regId: "KIQ27-1002",
+        fullName: "Meera Nair",
+        institution: "St. Xavier's Collegiate School",
+        category: "Open / College",
+        cityState: "Kochi, Kerala",
+        email: "meera.nair@example.com",
+        phone: "+91 98765 22002",
+        username: "meera_demo",
+        password: "Bharat2027",
+        assignedQuestionIds: null,
+        status: "Not Started",
+        registeredAt: "2026-12-11T14:30:00.000Z"
+      },
+      {
+        regId: "KIQ27-1003",
+        fullName: "Rohan Kulkarni",
+        institution: "Fergusson College",
+        category: "Open / College",
+        cityState: "Pune, Maharashtra",
+        email: "rohan.k@example.com",
+        phone: "+91 98765 33003",
+        username: "rohan_sample",
+        password: "Quiz2027",
+        assignedQuestionIds: [1, 3, 5, 18, 19, 20, 35, 36, 37, 52, 53, 54, 69, 70, 71, 85, 86, 87, 94, 100],
+        status: "Completed",
+        registeredAt: "2026-12-12T09:00:00.000Z"
+      }
+    ];
+
+    const DEFAULT_ATTEMPTS = [
+      {
+        regId: "KIQ27-1003",
+        fullName: "Rohan Kulkarni",
+        username: "rohan_sample",
+        questionIds: [1, 3, 5, 18, 19, 20, 35, 36, 37, 52, 53, 54, 69, 70, 71, 85, 86, 87, 94, 100],
+        answers: {
+          1: 2, 3: 0, 5: 2, 18: 1, 19: 2, 20: 0, 35: 1, 36: 2, 37: 2, 52: 1,
+          53: 1, 54: 2, 69: 1, 70: 1, 71: 1, 85: 1, 86: 1, 87: 0, 94: 1, 100: 1
+        },
+        score: 19,
+        total: 20,
+        timeTakenSeconds: 412,
+        tabWarnings: 0,
+        submittedAt: "2026-12-15T16:40:00.000Z",
+        isPreview: false
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // STATE & LOCALSTORAGE HELPERS
+    // -----------------------------------------------------------------------
+    let state = {
+      questions: [],
+      participants: [],
+      attempts: [],
+      phaseOverride: "auto", // 'auto' | 'before' | 'after'
+      activeQuiz: null, // { mode: 'participant'|'preview', participant, questionIds, currentIndex, answers, remainingSeconds, timerInterval, tabWarnings, startedAt }
+      lastRegisteredPass: null
+    };
+
+    function loadState() {
+      const savedQ = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
+      state.questions = savedQ ? JSON.parse(savedQ) : [...DEFAULT_QUESTIONS];
+      if (!savedQ) localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(state.questions));
+
+      const savedP = localStorage.getItem(STORAGE_KEYS.PARTICIPANTS);
+      state.participants = savedP ? JSON.parse(savedP) : [...DEFAULT_PARTICIPANTS];
+      if (!savedP) localStorage.setItem(STORAGE_KEYS.PARTICIPANTS, JSON.stringify(state.participants));
+
+      const savedA = localStorage.getItem(STORAGE_KEYS.ATTEMPTS);
+      state.attempts = savedA ? JSON.parse(savedA) : [...DEFAULT_ATTEMPTS];
+      if (!savedA) localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(state.attempts));
+
+      state.phaseOverride = localStorage.getItem(STORAGE_KEYS.PHASE_OVERRIDE) || "auto";
+    }
+
+    function saveQuestions() { localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(state.questions)); }
+    function saveParticipants() { localStorage.setItem(STORAGE_KEYS.PARTICIPANTS, JSON.stringify(state.participants)); }
+    function saveAttempts() { localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(state.attempts)); }
+    function savePhaseOverride(val) {
+      state.phaseOverride = val;
+      localStorage.setItem(STORAGE_KEYS.PHASE_OVERRIDE, val);
+    }
+
+    // -----------------------------------------------------------------------
+    // UTILITIES
+    // -----------------------------------------------------------------------
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-indigoDeep text-ivory border-antiqueGold/50",
+        success: "bg-indiaGreen text-white border-green-400/50",
+        warning: "bg-saffron text-white border-orange-300/50",
+        error: "bg-red-700 text-white border-red-400/50"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function generateRegId() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      const candidate = `KIQ27-${num}`;
+      if (state.participants.some(p => p.regId === candidate)) return generateRegId();
+      return candidate;
+    }
+
+    function downloadCSV(filename, rows) {
+      const csvContent = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // -----------------------------------------------------------------------
+    // DATE-GATED PHASE LOGIC
+    // -----------------------------------------------------------------------
+    function isLivePhase() {
+      if (state.phaseOverride === "before") return false;
+      if (state.phaseOverride === "after") return true;
+      return Date.now() >= TARGET_EVENT_DATE;
+    }
+
+    function applyPhaseUI() {
+      const live = isLivePhase();
+      const phaseA = document.getElementById("phase-a-registration");
+      const phaseB = document.getElementById("phase-b-live");
+      const badge = document.getElementById("hero-phase-badge");
+      const heroBtn = document.getElementById("hero-primary-btn");
+      const navBtn = document.getElementById("nav-cta-btn");
+      const mobileNavBtn = document.getElementById("mobile-nav-cta");
+
+      if (live) {
+        phaseA.classList.add("hidden");
+        phaseB.classList.remove("hidden");
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-saffron animate-pulse"></span><span>Live Quiz Phase &bull; Participant Login Open</span>`;
+        heroBtn.innerHTML = `<i data-lucide="log-in" class="w-5 h-5"></i><span>Participant Login</span>`;
+        navBtn.innerHTML = `<span>Participant Login</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+        mobileNavBtn.textContent = "Participant Login";
+      } else {
+        phaseA.classList.remove("hidden");
+        phaseB.classList.add("hidden");
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-indiaGreen animate-pulse"></span><span>Registrations Open &bull; Preliminary Round on Jan 3, 2027</span>`;
+        heroBtn.innerHTML = `<i data-lucide="user-plus" class="w-5 h-5"></i><span>Register for Free</span>`;
+        navBtn.innerHTML = `<span>Register Now</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+        mobileNavBtn.textContent = "Register Now";
+      }
+      lucide.createIcons();
+    }
+
+    function updateCountdown() {
+      const diff = TARGET_EVENT_DATE - Date.now();
+      const dEl = document.getElementById("cd-days");
+      const hEl = document.getElementById("cd-hours");
+      const mEl = document.getElementById("cd-mins");
+      const sEl = document.getElementById("cd-secs");
+      const label = document.getElementById("countdown-label");
+
+      if (diff <= 0 || isLivePhase()) {
+        dEl.textContent = "00";
+        hEl.textContent = "00";
+        mEl.textContent = "00";
+        sEl.textContent = "00";
+        label.textContent = "Preliminary Round is Now Live!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      dEl.textContent = String(days).padStart(2, "0");
+      hEl.textContent = String(hours).padStart(2, "0");
+      mEl.textContent = String(mins).padStart(2, "0");
+      sEl.textContent = String(secs).padStart(2, "0");
+    }
+
+    // -----------------------------------------------------------------------
+    // PHASE A: REGISTRATION & ENTRY PASS
+    // -----------------------------------------------------------------------
+    function openEntryPassModal(participant) {
+      state.lastRegisteredPass = participant;
+      document.getElementById("pass-reg-id").textContent = participant.regId;
+      document.getElementById("pass-fullname").textContent = participant.fullName;
+      document.getElementById("pass-category").textContent = participant.category;
+      document.getElementById("pass-institution").textContent = participant.institution;
+      document.getElementById("pass-city").textContent = participant.cityState;
+      document.getElementById("pass-username").textContent = participant.username;
+      document.getElementById("pass-password").textContent = participant.password;
+      document.getElementById("entry-pass-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function initRegistration() {
+      document.getElementById("btn-autogen-creds").addEventListener("click", () => {
+        const namePart = (document.getElementById("reg-fullname").value || "kiq")
+          .toLowerCase()
+          .replace(/[^a-z]/g, "")
+          .slice(0, 6) || "user";
+        const rand = Math.floor(100 + Math.random() * 900);
+        document.getElementById("reg-username").value = `${namePart}_${rand}`;
+        document.getElementById("reg-password").value = `Ind${Math.floor(10000 + Math.random() * 89999)}`;
+        showToast("Credentials generated! Save them from your Entry Pass.", "info");
+      });
+
+      document.getElementById("registration-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("reg-error");
+        errEl.classList.add("hidden");
+
+        const fullName = document.getElementById("reg-fullname").value.trim();
+        const institution = document.getElementById("reg-institution").value.trim();
+        const category = document.getElementById("reg-category").value;
+        const cityState = document.getElementById("reg-city").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const phone = document.getElementById("reg-phone").value.trim();
+        const username = document.getElementById("reg-username").value.trim();
+        const password = document.getElementById("reg-password").value;
+
+        if (state.participants.some(p => p.username.toLowerCase() === username.toLowerCase())) {
+          errEl.textContent = "That username is already taken. Please choose a different username.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        const participant = {
+          regId: generateRegId(),
+          fullName,
+          institution,
+          category,
+          cityState,
+          email,
+          phone,
+          username,
+          password,
+          assignedQuestionIds: null,
+          status: "Not Started",
+          registeredAt: new Date().toISOString()
+        };
+
+        state.participants.push(participant);
+        saveParticipants();
+        e.target.reset();
+        showToast("Registration successful! Here is your Entry Pass.", "success");
+        openEntryPassModal(participant);
+      });
+
+      document.getElementById("btn-close-pass").addEventListener("click", () => {
+        document.getElementById("entry-pass-modal").classList.add("hidden");
+      });
+
+      document.getElementById("btn-print-pass").addEventListener("click", () => {
+        window.print();
+      });
+
+      document.getElementById("btn-download-pass").addEventListener("click", () => {
+        const p = state.lastRegisteredPass;
+        if (!p) return;
+        const txt = [
+          "==============================================",
+          "         KNOW INDIA QUIZ 2027",
+          "      Official Participant Entry Pass",
+          "      Hosted by Abhinav Mishra",
+          "==============================================",
+          `Registration ID : ${p.regId}`,
+          `Full Name       : ${p.fullName}`,
+          `Category        : ${p.category}`,
+          `Institution     : ${p.institution}`,
+          `City & State    : ${p.cityState}`,
+          `Email           : ${p.email}`,
+          `Phone/WhatsApp  : ${p.phone}`,
+          "----------------------------------------------",
+          "LOGIN CREDENTIALS (Use on Jan 3, 2027):",
+          `Username        : ${p.username}`,
+          `Password        : ${p.password}`,
+          "----------------------------------------------",
+          "Preliminary Round: January 3, 2027 (00:00 IST)",
+          "Format: 20 unique questions | 15 minutes",
+          "=============================================="
+        ].join("\n");
+
+        const blob = new Blob([txt], { type: "text/plain;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${p.regId}-EntryPass.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // PHASE B: PARTICIPANT LOGIN & 100-TO-20 QUIZ ENGINE
+    // -----------------------------------------------------------------------
+    function startQuizSession(participant, mode = "participant") {
+      // Ensure we have at least 20 questions
+      const poolIds = state.questions.map(q => q.id);
+      const targetCount = Math.min(20, poolIds.length);
+
+      let assignedIds;
+      if (mode === "participant" && participant.assignedQuestionIds && participant.assignedQuestionIds.length === targetCount) {
+        assignedIds = participant.assignedQuestionIds;
+      } else {
+        assignedIds = shuffleArray(poolIds).slice(0, targetCount);
+        if (mode === "participant") {
+          participant.assignedQuestionIds = assignedIds;
+          participant.status = "In Progress";
+          saveParticipants();
+        }
+      }
+
+      // Hide public / host views, show Focus Quiz View
+      document.getElementById("main-header").classList.add("hidden");
+      document.getElementById("public-main").classList.add("hidden");
+      document.getElementById("main-footer").classList.add("hidden");
+      document.getElementById("host-dashboard-overlay").classList.add("hidden");
+      document.getElementById("quiz-receipt-view").classList.add("hidden");
+      document.getElementById("quiz-focus-view").classList.remove("hidden");
+
+      document.getElementById("quiz-header-mode").textContent = mode === "preview" ? "Host Preview Mode" : "Live Preliminary Round";
+      document.getElementById("quiz-participant-label").textContent = `${participant.fullName} (${participant.regId})`;
+      document.getElementById("tab-warning-badge").classList.add("hidden");
+      document.getElementById("tab-warning-count").textContent = "0";
+
+      state.activeQuiz = {
+        mode,
+        participant,
+        questionIds: assignedIds,
+        currentIndex: 0,
+        answers: {},
+        remainingSeconds: QUIZ_DURATION_SECONDS,
+        tabWarnings: 0,
+        startedAt: Date.now(),
+        timerInterval: null
+      };
+
+      renderQuizQuestion();
+      renderQuizPalette();
+
+      // Start timer
+      document.getElementById("quiz-timer").textContent = formatTime(QUIZ_DURATION_SECONDS);
+      state.activeQuiz.timerInterval = setInterval(() => {
+        if (!state.activeQuiz) return;
+        state.activeQuiz.remainingSeconds -= 1;
+        document.getElementById("quiz-timer").textContent = formatTime(Math.max(0, state.activeQuiz.remainingSeconds));
+        if (state.activeQuiz.remainingSeconds <= 60) {
+          document.getElementById("quiz-timer-box").classList.add("border-red-400", "text-red-700");
+        }
+        if (state.activeQuiz.remainingSeconds <= 0) {
+          showToast("Time is up! Auto-submitting your quiz...", "warning");
+          finalizeQuizSubmission();
+        }
+      }, 1000);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      lucide.createIcons();
+    }
+
+    function renderQuizQuestion() {
+      const aq = state.activeQuiz;
+      if (!aq) return;
+      const qId = aq.questionIds[aq.currentIndex];
+      const q = state.questions.find(item => item.id === qId) || { id: qId, category: "General", question: "Question unavailable.", options: ["A", "B", "C", "D"], correctIndex: 0 };
+
+      document.getElementById("quiz-q-number").textContent = `Question ${aq.currentIndex + 1} of ${aq.questionIds.length}`;
+      document.getElementById("quiz-q-category").textContent = q.category;
+      document.getElementById("quiz-q-text").textContent = q.question;
+
+      const optContainer = document.getElementById("quiz-options-container");
+      optContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      q.options.forEach((optText, idx) => {
+        const isSelected = aq.answers[q.id] === idx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-3.5 ${
+          isSelected
+            ? "bg-indiaGreen/10 border-indiaGreen text-indigoDeep shadow-sm ring-1 ring-indiaGreen/30"
+            : "bg-ivory border-antiqueGold/30 text-indigoDeep hover:bg-cream hover:border-saffron/60"
+        }`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 ${
+            isSelected ? "bg-indiaGreen text-white" : "bg-cream border border-antiqueGold/40 text-indigoDeep"
+          }">${letters[idx]}</span>
+          <span class="text-sm sm:text-base font-medium">${optText}</span>
+        `;
+        btn.addEventListener("click", () => {
+          aq.answers[q.id] = idx;
+          renderQuizQuestion();
+          renderQuizPalette();
+        });
+        optContainer.appendChild(btn);
+      });
+
+      document.getElementById("quiz-prev-btn").disabled = aq.currentIndex === 0;
+      document.getElementById("quiz-next-btn").disabled = aq.currentIndex === aq.questionIds.length - 1;
+    }
+
+    function renderQuizPalette() {
+      const aq = state.activeQuiz;
+      if (!aq) return;
+      const palette = document.getElementById("quiz-palette");
+      palette.innerHTML = "";
+      let answeredCount = 0;
+
+      aq.questionIds.forEach((qId, idx) => {
+        const answered = aq.answers[qId] !== undefined;
+        if (answered) answeredCount++;
+        const isCurrent = idx === aq.currentIndex;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.className = `h-10 rounded-xl font-bold text-xs transition-all ${
+          isCurrent
+            ? "bg-indigoDeep text-ivory ring-2 ring-saffron"
+            : answered
+              ? "bg-indiaGreen text-white"
+              : "bg-cream text-indigoDeep border border-antiqueGold/40 hover:border-saffron"
+        }`;
+        btn.addEventListener("click", () => {
+          aq.currentIndex = idx;
+          renderQuizQuestion();
+          renderQuizPalette();
+        });
+        palette.appendChild(btn);
+      });
+
+      document.getElementById("palette-answered-count").textContent = answeredCount;
+      document.getElementById("palette-remaining-count").textContent = aq.questionIds.length - answeredCount;
+    }
+
+    function finalizeQuizSubmission() {
+      const aq = state.activeQuiz;
+      if (!aq) return;
+      clearInterval(aq.timerInterval);
+      document.getElementById("submit-confirm-modal").classList.add("hidden");
+
+      // Calculate score silently (NEVER shown in participant view)
+      let score = 0;
+      aq.questionIds.forEach(qId => {
+        const q = state.questions.find(item => item.id === qId);
+        if (q && aq.answers[qId] === q.correctIndex) score++;
+      });
+
+      const timeTakenSeconds = QUIZ_DURATION_SECONDS - Math.max(0, aq.remainingSeconds);
+      const submittedAt = new Date().toISOString();
+
+      if (aq.mode === "participant") {
+        const attempt = {
+          regId: aq.participant.regId,
+          fullName: aq.participant.fullName,
+          username: aq.participant.username,
+          questionIds: [...aq.questionIds],
+          answers: { ...aq.answers },
+          score,
+          total: aq.questionIds.length,
+          timeTakenSeconds,
+          tabWarnings: aq.tabWarnings,
+          submittedAt,
+          isPreview: false
+        };
+        state.attempts.push(attempt);
+        saveAttempts();
+
+        const pRecord = state.participants.find(p => p.regId === aq.participant.regId);
+        if (pRecord) {
+          pRecord.status = "Completed";
+          saveParticipants();
+        }
+      }
+
+      // Show ONLY neutral confirmation receipt (CRITICAL PRIVACY RULE)
+      document.getElementById("quiz-focus-view").classList.add("hidden");
+      document.getElementById("quiz-receipt-view").classList.remove("hidden");
+      document.getElementById("receipt-reg-id").textContent = aq.participant.regId;
+      document.getElementById("receipt-name").textContent = aq.participant.fullName;
+      document.getElementById("receipt-timestamp").textContent = new Date(submittedAt).toLocaleString();
+      document.getElementById("quiz-timer-box").classList.remove("border-red-400", "text-red-700");
+
+      state.activeQuiz = null;
+      lucide.createIcons();
+    }
+
+    function initQuizAndLogin() {
+      document.getElementById("participant-login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById("login-error");
+        errEl.classList.add("hidden");
+
+        const uname = document.getElementById("login-username").value.trim();
+        const pwd = document.getElementById("login-password").value;
+
+        const participant = state.participants.find(
+          p => p.username.toLowerCase() === uname.toLowerCase() && p.password === pwd
+        );
+
+        if (!participant) {
+          errEl.textContent = "Invalid username or password. Please check your Entry Pass credentials.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        if (participant.status === "Completed") {
+          errEl.textContent = "You have already submitted your Preliminary Round attempt. Only one attempt is permitted.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        e.target.reset();
+        startQuizSession(participant, "participant");
+      });
+
+      document.getElementById("quiz-prev-btn").addEventListener("click", () => {
+        if (state.activeQuiz && state.activeQuiz.currentIndex > 0) {
+          state.activeQuiz.currentIndex--;
+          renderQuizQuestion();
+          renderQuizPalette();
+        }
+      });
+
+      document.getElementById("quiz-next-btn").addEventListener("click", () => {
+        if (state.activeQuiz && state.activeQuiz.currentIndex < state.activeQuiz.questionIds.length - 1) {
+          state.activeQuiz.currentIndex++;
+          renderQuizQuestion();
+          renderQuizPalette();
+        }
+      });
+
+      document.getElementById("quiz-clear-btn").addEventListener("click", () => {
+        if (!state.activeQuiz) return;
+        const qId = state.activeQuiz.questionIds[state.activeQuiz.currentIndex];
+        delete state.activeQuiz.answers[qId];
+        renderQuizQuestion();
+        renderQuizPalette();
+      });
+
+      document.getElementById("quiz-submit-trigger").addEventListener("click", () => {
+        if (!state.activeQuiz) return;
+        const answered = Object.keys(state.activeQuiz.answers).length;
+        const total = state.activeQuiz.questionIds.length;
+        document.getElementById("submit-confirm-text").textContent =
+          `You have answered ${answered} out of ${total} questions. Once submitted, your responses will be locked.`;
+        document.getElementById("submit-confirm-modal").classList.remove("hidden");
+      });
+
+      document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+        document.getElementById("submit-confirm-modal").classList.add("hidden");
+      });
+
+      document.getElementById("btn-confirm-submit").addEventListener("click", finalizeQuizSubmission);
+
+      document.getElementById("receipt-home-btn").addEventListener("click", () => {
+        document.getElementById("quiz-receipt-view").classList.add("hidden");
+        document.getElementById("main-header").classList.remove("hidden");
+        document.getElementById("public-main").classList.remove("hidden");
+        document.getElementById("main-footer").classList.remove("hidden");
+        applyPhaseUI();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Anti-tab-switch detection
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && state.activeQuiz) {
+          state.activeQuiz.tabWarnings += 1;
+          const badge = document.getElementById("tab-warning-badge");
+          badge.classList.remove("hidden");
+          badge.classList.add("flex");
+          document.getElementById("tab-warning-count").textContent = state.activeQuiz.tabWarnings;
+          showToast(`Warning #${state.activeQuiz.tabWarnings}: Tab switching detected and logged!`, "warning");
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // HIDDEN HOST CONTROL PANEL (4 TABS)
+    // -----------------------------------------------------------------------
+    function renderHostQuestions() {
+      const search = document.getElementById("host-q-search").value.trim().toLowerCase();
+      const cat = document.getElementById("host-q-filter").value;
+      const tbody = document.getElementById("host-questions-tbody");
+      tbody.innerHTML = "";
+
+      const filtered = state.questions.filter(q => {
+        const matchCat = cat === "ALL" || q.category === cat;
+        const matchText = !search || q.question.toLowerCase().includes(search) || q.options.some(o => o.toLowerCase().includes(search));
+        return matchCat && matchText;
+      });
+
+      document.getElementById("host-q-count-badge").textContent = state.questions.length;
+      const letters = ["A", "B", "C", "D"];
+
+      filtered.forEach(q => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-cream/60";
+        tr.innerHTML = `
+          <td class="p-3.5 font-mono text-xs text-indigoDeep/65">#${q.id}</td>
+          <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-cream border border-antiqueGold/30 text-[11px] font-semibold whitespace-nowrap">${q.category}</span></td>
+          <td class="p-3.5">
+            <div class="font-semibold text-indigoDeep">${q.question}</div>
+            <div class="text-[11px] text-indigoDeep/65 mt-1 grid sm:grid-cols-2 gap-x-3">
+              ${q.options.map((o, i) => `<span class="${i === q.correctIndex ? 'text-indiaGreen font-bold' : ''}">${letters[i]}) ${o}</span>`).join("")}
+            </div>
+          </td>
+          <td class="p-3.5 font-bold text-indiaGreen">${letters[q.correctIndex]}</td>
+          <td class="p-3.5 text-right whitespace-nowrap">
+            <button type="button" class="edit-q-btn px-2 py-1 text-xs font-semibold text-indigoDeep hover:text-saffron" data-id="${q.id}">Edit</button>
+            <button type="button" class="del-q-btn px-2 py-1 text-xs font-semibold text-red-600 hover:underline" data-id="${q.id}">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".edit-q-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const q = state.questions.find(item => item.id === id);
+          if (!q) return;
+          document.getElementById("q-modal-title").textContent = "Edit Question";
+          document.getElementById("q-edit-id").value = q.id;
+          document.getElementById("q-category").value = q.category;
+          document.getElementById("q-text").value = q.question;
+          q.options.forEach((o, i) => { document.getElementById(`q-opt-${i}`).value = o; });
+          document.getElementById("q-correct").value = String(q.correctIndex);
+          document.getElementById("question-form-modal").classList.remove("hidden");
+        });
+      });
+
+      tbody.querySelectorAll(".del-q-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          state.questions = state.questions.filter(item => item.id !== id);
+          saveQuestions();
+          renderHostQuestions();
+          showToast("Question deleted from bank.", "info");
+        });
+      });
+    }
+
+    function renderHostParticipants() {
+      const search = document.getElementById("host-p-search").value.trim().toLowerCase();
+      const tbody = document.getElementById("host-participants-tbody");
+      tbody.innerHTML = "";
+      document.getElementById("host-p-count-badge").textContent = state.participants.length;
+
+      const filtered = state.participants.filter(p =>
+        !search ||
+        p.fullName.toLowerCase().includes(search) ||
+        p.regId.toLowerCase().includes(search) ||
+        p.username.toLowerCase().includes(search) ||
+        p.institution.toLowerCase().includes(search)
+      );
+
+      filtered.forEach(p => {
+        const badgeColor = p.status === "Completed"
+          ? "bg-indiaGreen/10 text-indiaGreen border-indiaGreen/25"
+          : p.status === "In Progress"
+            ? "bg-saffron/10 text-saffron border-saffron/25"
+            : "bg-cream text-indigoDeep/70 border-antiqueGold/30";
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-cream/60";
+        tr.innerHTML = `
+          <td class="p-3.5 font-mono text-xs font-bold text-indigoDeep">${p.regId}</td>
+          <td class="p-3.5 font-semibold text-indigoDeep">${p.fullName}</td>
+          <td class="p-3.5 font-mono text-xs">${p.username}</td>
+          <td class="p-3.5 text-xs">${p.institution}<div class="text-indigoDeep/60">${p.cityState}</div></td>
+          <td class="p-3.5 text-xs">${p.category}</td>
+          <td class="p-3.5 text-xs">${p.email}<div class="text-indigoDeep/60">${p.phone}</div></td>
+          <td class="p-3.5"><span class="px-2.5 py-1 rounded-full border text-[11px] font-bold whitespace-nowrap ${badgeColor}">${p.status}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderHostLeaderboard() {
+      const container = document.getElementById("host-leaderboard-container");
+      container.innerHTML = "";
+
+      if (state.attempts.length === 0) {
+        container.innerHTML = `<div class="cream-card rounded-2xl p-8 text-center text-sm text-indigoDeep/70">No completed quiz attempts recorded yet.</div>`;
+        return;
+      }
+
+      const sorted = [...state.attempts].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.timeTakenSeconds - b.timeTakenSeconds;
+      });
+
+      const letters = ["A", "B", "C", "D"];
+      sorted.forEach((att, idx) => {
+        const card = document.createElement("details");
+        card.className = "gold-card rounded-2xl overflow-hidden group";
+        card.innerHTML = `
+          <summary class="p-4 sm:p-5 cursor-pointer list-none flex flex-wrap items-center justify-between gap-4 hover:bg-cream/50 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center font-serif font-bold text-sm ${idx === 0 ? 'bg-saffron text-white' : 'bg-cream border border-antiqueGold/40 text-indigoDeep'}">#${idx + 1}</div>
+              <div>
+                <div class="font-bold text-indigoDeep">${att.fullName} <span class="font-mono text-xs font-normal text-indigoDeep/60">(${att.regId})</span></div>
+                <div class="text-[11px] text-indigoDeep/65">Submitted: ${new Date(att.submittedAt).toLocaleString()}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+              <div class="px-3 py-1 rounded-lg bg-indiaGreen/10 text-indiaGreen font-bold">Score: ${att.score} / ${att.total}</div>
+              <div class="text-indigoDeep/80 font-medium">Time: ${formatTime(att.timeTakenSeconds)}</div>
+              <div class="${att.tabWarnings > 0 ? 'text-red-600 font-bold' : 'text-indigoDeep/60'}">Warnings: ${att.tabWarnings}</div>
+              <span class="text-saffron font-semibold text-xs">Inspect Answers &darr;</span>
+            </div>
+          </summary>
+          <div class="px-5 pb-5 pt-2 border-t border-antiqueGold/20 bg-cream/40">
+            <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
+              ${att.questionIds.map((qId, qi) => {
+                const q = state.questions.find(item => item.id === qId);
+                const chosen = att.answers[qId];
+                if (!q) return `<div class="p-2.5 rounded-xl bg-white border border-antiqueGold/20">Q${qi + 1} (#${qId}): Removed from bank</div>`;
+                const isCorrect = chosen === q.correctIndex;
+                return `
+                  <div class="p-3 rounded-xl bg-white border ${isCorrect ? 'border-indiaGreen/40' : 'border-red-200'}">
+                    <div class="font-semibold text-indigoDeep mb-1">Q${qi + 1}. ${q.question}</div>
+                    <div class="flex justify-between text-[11px]">
+                      <span>Selected: <strong class="${isCorrect ? 'text-indiaGreen' : 'text-red-600'}">${chosen !== undefined ? letters[chosen] + ') ' + q.options[chosen] : 'Unanswered'}</strong></span>
+                    </div>
+                    <div class="text-[11px] text-indiaGreen mt-0.5">Correct: <strong>${letters[q.correctIndex]}) ${q.options[q.correctIndex]}</strong></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function initHostPanel() {
+      document.getElementById("host-access-trigger").addEventListener("click", () => {
+        document.getElementById("host-login-error").classList.add("hidden");
+        document.getElementById("host-passcode-input").value = "";
+        document.getElementById("host-login-modal").classList.remove("hidden");
+      });
+
+      document.getElementById("close-host-login").addEventListener("click", () => {
+        document.getElementById("host-login-modal").classList.add("hidden");
+      });
+
+      document.getElementById("host-login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("host-passcode-input").value;
+        if (val === HOST_PASSCODE) {
+          document.getElementById("host-login-modal").classList.add("hidden");
+          document.getElementById("host-dashboard-overlay").classList.remove("hidden");
+          renderHostQuestions();
+          renderHostParticipants();
+          renderHostLeaderboard();
+          syncPhaseRadioUI();
+          lucide.createIcons();
+        } else {
+          const err = document.getElementById("host-login-error");
+          err.textContent = "Incorrect host passcode.";
+          err.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("btn-exit-host").addEventListener("click", () => {
+        document.getElementById("host-dashboard-overlay").classList.add("hidden");
+        applyPhaseUI();
+      });
+
+      // Host tab switching
+      document.querySelectorAll(".host-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.hostTab;
+          document.querySelectorAll(".host-tab-btn").forEach(b => {
+            b.classList.remove("bg-indigoDeep", "text-ivory");
+            b.classList.add("bg-cream", "text-indigoDeep");
+          });
+          btn.classList.add("bg-indigoDeep", "text-ivory");
+          btn.classList.remove("bg-cream", "text-indigoDeep");
+
+          document.querySelectorAll(".host-tab-panel").forEach(p => p.classList.add("hidden"));
+          document.getElementById(`host-tab-${target}`).classList.remove("hidden");
+        });
+      });
+
+      // Search & Filter
+      document.getElementById("host-q-search").addEventListener("input", renderHostQuestions);
+      document.getElementById("host-q-filter").addEventListener("change", renderHostQuestions);
+      document.getElementById("host-p-search").addEventListener("input", renderHostParticipants);
+
+      // Add/Edit Question Modal
+      document.getElementById("btn-open-add-q").addEventListener("click", () => {
+        document.getElementById("q-modal-title").textContent = "Add New Question";
+        document.getElementById("q-edit-id").value = "";
+        document.getElementById("question-form").reset();
+        document.getElementById("question-form-modal").classList.remove("hidden");
+      });
+
+      document.getElementById("close-q-modal").addEventListener("click", () => {
+        document.getElementById("question-form-modal").classList.add("hidden");
+      });
+
+      document.getElementById("question-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("q-edit-id").value;
+        const payload = {
+          category: document.getElementById("q-category").value,
+          question: document.getElementById("q-text").value.trim(),
+          options: [0, 1, 2, 3].map(i => document.getElementById(`q-opt-${i}`).value.trim()),
+          correctIndex: Number(document.getElementById("q-correct").value)
+        };
+
+        if (editId) {
+          const idx = state.questions.findIndex(q => q.id === Number(editId));
+          if (idx > -1) state.questions[idx] = { id: Number(editId), ...payload };
+          showToast("Question updated!", "success");
+        } else {
+          const nextId = state.questions.length ? Math.max(...state.questions.map(q => q.id)) + 1 : 1;
+          state.questions.push({ id: nextId, ...payload });
+          showToast("New question added to bank!", "success");
+        }
+        saveQuestions();
+        renderHostQuestions();
+        document.getElementById("question-form-modal").classList.add("hidden");
+      });
+
+      // Bulk Import
+      document.getElementById("btn-open-bulk-import").addEventListener("click", () => {
+        document.getElementById("bulk-import-modal").classList.remove("hidden");
+      });
+      document.getElementById("close-bulk-modal").addEventListener("click", () => {
+        document.getElementById("bulk-import-modal").classList.add("hidden");
+      });
+      document.getElementById("btn-process-bulk-import").addEventListener("click", () => {
+        const raw = document.getElementById("bulk-import-textarea").value.trim();
+        if (!raw) return;
+        let added = 0;
+        let nextId = state.questions.length ? Math.max(...state.questions.map(q => q.id)) + 1 : 1;
+
+        try {
+          if (raw.startsWith("[")) {
+            const arr = JSON.parse(raw);
+            arr.forEach(item => {
+              if (item.question && Array.isArray(item.options) && item.options.length === 4) {
+                state.questions.push({
+                  id: nextId++,
+                  category: item.category || "History",
+                  question: item.question,
+                  options: item.options,
+                  correctIndex: Number(item.correctIndex || 0)
+                });
+                added++;
+              }
+            });
+          } else {
+            raw.split(/\r?\n/).forEach(line => {
+              const parts = line.split(",").map(s => s.trim());
+              if (parts.length >= 7) {
+                state.questions.push({
+                  id: nextId++,
+                  category: parts[0],
+                  question: parts[1],
+                  options: [parts[2], parts[3], parts[4], parts[5]],
+                  correctIndex: Math.min(3, Math.max(0, Number(parts[6]) || 0))
+                });
+                added++;
+              }
+            });
+          }
+          saveQuestions();
+          renderHostQuestions();
+          document.getElementById("bulk-import-modal").classList.add("hidden");
+          document.getElementById("bulk-import-textarea").value = "";
+          showToast(`Successfully imported ${added} questions!`, "success");
+        } catch (err) {
+          showToast("Invalid format. Please check your JSON or CSV syntax.", "error");
+        }
+      });
+
+      // CSV Exports
+      document.getElementById("btn-export-participants-csv").addEventListener("click", () => {
+        const rows = [["Reg ID", "Full Name", "Username", "Institution", "City & State", "Category", "Email", "Phone", "Status"]];
+        state.participants.forEach(p => {
+          rows.push([p.regId, p.fullName, p.username, p.institution, p.cityState, p.category, p.email, p.phone, p.status]);
+        });
+        downloadCSV("KIQ2027-Participants.csv", rows);
+      });
+
+      document.getElementById("btn-export-leaderboard-csv").addEventListener("click", () => {
+        const sorted = [...state.attempts].sort((a, b) => b.score !== a.score ? b.score - a.score : a.timeTakenSeconds - b.timeTakenSeconds);
+        const rows = [["Rank", "Reg ID", "Full Name", "Username", "Score", "Total", "Time Taken (s)", "Tab Warnings", "Submitted At"]];
+        sorted.forEach((a, i) => {
+          rows.push([i + 1, a.regId, a.fullName, a.username, a.score, a.total, a.timeTakenSeconds, a.tabWarnings, a.submittedAt]);
+        });
+        downloadCSV("KIQ2027-Leaderboard.csv", rows);
+      });
+
+      // Phase Simulator Radios
+      document.querySelectorAll('input[name="phase-override"]').forEach(radio => {
+        radio.addEventListener("change", (e) => {
+          savePhaseOverride(e.target.value);
+          syncPhaseRadioUI();
+          applyPhaseUI();
+          updateCountdown();
+          showToast(`Phase simulation set to: ${e.target.value.toUpperCase()}`, "info");
+        });
+      });
+
+      // Launch Host Quiz Preview
+      document.getElementById("btn-launch-host-preview").addEventListener("click", () => {
+        const hostMock = {
+          regId: "HOST-PREVIEW",
+          fullName: "Abhinav Mishra (Host Preview)",
+          username: "host_preview"
+        };
+        startQuizSession(hostMock, "preview");
+      });
+    }
+
+    function syncPhaseRadioUI() {
+      const radio = document.querySelector(`input[name="phase-override"][value="${state.phaseOverride}"]`);
+      if (radio) radio.checked = true;
+      const labels = {
+        auto: "Active mode: Auto (Real System Date vs. Jan 3, 2027)",
+        before: "Active mode: Simulating BEFORE Jan 3, 2027 (Registration Phase)",
+        after: "Active mode: Simulating ON/AFTER Jan 3, 2027 (Live Quiz Phase)"
+      };
+      document.getElementById("phase-status-note").textContent = labels[state.phaseOverride] || labels.auto;
+    }
+
+    // -----------------------------------------------------------------------
+    // BOOTSTRAP
+    // -----------------------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyPhaseUI();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      initRegistration();
+      initQuizAndLogin();
+      initHostPanel();
+
+      // Mobile menu toggle
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+      document.querySelectorAll("#mobile-menu a").forEach(a => {
+        a.addEventListener("click", () => document.getElementById("mobile-menu").classList.add("hidden"));
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
